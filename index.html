@@ -116,13 +116,15 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
 .foot a{color:var(--gold)}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.forms{grid-template-columns:minmax(0,1fr)}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.wmeta{margin-left:0;text-align:left}}
+.gear{margin:12px 0 4px;padding:10px 12px;border-radius:10px;border:1px solid #e5a23a;background:rgba(229,162,58,.08);color:#f6d9a6;font-size:13px;line-height:1.45}
+.gear b{color:#ffcf7a}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="capture">
   <div class="top"><span class="badge">◆ Fragility ◆</span><h1>Chimera Planner</h1></div>
-  <p class="tag">Build one UNM team that clears this week's 9 mythical trials. Everything runs in your browser.</p>
+  <p class="tag">Build one UNM team that clears this week's 9 mythical trials. Everything runs in your browser. <b style="color:#f6d9a6">It plans skills only: your gear still has to be good enough for UNM.</b></p>
 
   <div class="weeks" id="weeks"></div>
   <div class="ask" id="ask"></div>
@@ -1294,7 +1296,7 @@ function renderSum(s,trials){
   if(names.has('Admiral Blacktusk'))notes.push('<b>Admiral Blacktusk</b>: his Unity skills grow with Dwarf allies. The team-wide Stone Skin (useful for Ram [3]) needs 3 other Dwarves.');
   const stuck=team.some(c=>!c)?deadEnd(s,trials):skill.filter(t=>!trialDone(t,s));
   const n=team.filter(Boolean).length;
-  $('sum').innerHTML=`<h2>4. Coverage</h2><div class="big">${done.length}/${skill.length}</div><div style="color:var(--mute)">trials covered by skills · ${n}/5 heroes</div>
+  $('sum').innerHTML=`<h2>4. Coverage</h2><div class="big">${done.length}/${skill.length}</div><div style="color:var(--mute)">trials covered by skills · ${n}/5 heroes</div><div class="gear">⚔ <b>Skills only.</b> This checks which trials your heroes' skills can trigger. It does not know your gear, masteries or blessings. UNM still needs proper speed, accuracy, survivability and damage. A covered trial is not a cleared one.</div>
   ${MISSING.length||pending.length?`<div style="margin:12px 0 6px;font-weight:600">Still missing <span style="font-weight:400;color:var(--mute);font-size:12px">· tap to filter heroes</span></div><div>${MISSING.map((m,i)=>`<button class="mchip${need&&need.label===m.label?' on':''}" data-miss="${i}">${esc(m.label)}</button>`).join('')}${pending.map(p=>`<span class="chip na" title="Not in the database yet" style="margin:0 6px 6px 0;display:inline-block">${esc(p)}</span>`).join('')}</div>`:'<p style="color:var(--green);font-weight:600">All 9 trials covered. Check the ⚠ notes in battle.</p>'}
   ${noRev?'<div class="bigwarn" role="alert"><strong>⚠ No Reviver in your team</strong>Nobody in this team can revive. One death in Viper form stacks Necrosis on the rest of the team, and the Chimera can wipe you. Swap someone for a champion with a Revive skill.</div>':''}
   ${notes.map(x=>`<div class="note">⚠ ${x}</div>`).join('')}

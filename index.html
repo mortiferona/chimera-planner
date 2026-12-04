@@ -1249,18 +1249,19 @@ function renderList(s,trials,opt){
   if(need&&!MISSING.some(m=>m.label===need.label))need=null;
   const base=mineOnly?CH.filter(c=>ROSTER.has(c.n)):CH;
   const revFirst=revMode!=='skip'&&!has(s,'mechanic:Revive')&&!full;
+  const allDone=!full&&!revFirst&&!missingItems(s,trials).length;
   const rows=base.filter(c=>!inTeam.has(c.n)&&rarOn.has(c.r)&&(!q||c.n.toLowerCase().includes(q))&&(!need||fits(c,need,s))&&(!revFirst||c.e.has('mechanic:Revive')))
     .map(c=>({c,g:gain(c,s,trials),o:gain(c,s,opt)}))
-    .filter(x=>q||x.g>0||full||revFirst)
+    .filter(x=>q||x.g>0||full||revFirst||allDone)
     .sort((a,b)=>b.g-a.g||b.o-a.o||a.c.n.localeCompare(b.c.n));
   const total=rows.length,useful=rows.filter(x=>x.g>0).length;rows.splice(60);
   const fl=need?`<span class="filt">${esc(need.label)}<button data-clear aria-label="Clear filter">×</button></span>`:'';
-  $('count').innerHTML=(revFirst?`<b>Step 1: pick a Reviver.</b> ${total} revivers, ranked by how many trials they help · `:'')+(q?`<b>${total}</b> heroes match "${esc(q)}" · <b>${useful}</b> cover something still missing`:`<b>${useful}</b> heroes cover what is still missing${total>60?' · showing top 60':''}`)+fl+(mineOnly?` · my roster (${ROSTER.size})`:'');
-  const rel=new Set(trials.flatMap(t=>t.needs.flatMap(n=>n.all||n.any||[])).map(x=>ALIAS[x]||x));
-  $('list').innerHTML=rows.length?rows.map(({c,g})=>{
+  $('count').innerHTML=(allDone?`<b style="color:#7fe0a0">✓ All ${trials.filter(t=>t.needs.length).length} trials are covered. Pick any hero for the free slot</b> (extra damage, a backup reviver…). Sorted by optional trials from other weeks · `:'')+(revFirst?`<b>Step 1: pick a Reviver.</b> ${total} revivers, ranked by how many trials they help · `:'')+(allDone&&!q?`${total} heroes${total>60?' · showing top 60':''}`:q?`<b>${total}</b> heroes match "${esc(q)}" · <b>${useful}</b> cover something still missing`:`<b>${useful}</b> heroes cover what is still missing${total>60?' · showing top 60':''}`)+fl+(mineOnly?` · my roster (${ROSTER.size})`:'');
+  const rel=new Set((allDone?trials.concat(opt||[]):trials).flatMap(t=>t.needs.flatMap(n=>n.all||n.any||[])).map(x=>ALIAS[x]||x));
+  $('list').innerHTML=rows.length?rows.map(({c,g,o})=>{
     const chips=[...c.e].filter(e=>rel.has(e)).map(e=>`<span class="chip${!s.has(e)?' ok':''}">${esc(lbl(e))}</span>`).join('');
     const own=ROSTER.has(c.n);
-    return `<div class="row" data-hero="${esc(c.n)}" style="--rc:var(--r${c.r})"><button class="star${own?' on':''}" data-star="${esc(c.n)}" aria-pressed="${own}" aria-label="${own?'Remove from':'Add to'} my roster" title="${own?'In my roster':'Add to my roster'}">${own?'★':'☆'}</button><button class="pick" data-add="${esc(c.n)}" ${full?'disabled':''}><span class="sc${g?'':' z'}">+${g}</span><span><span class="nm">${esc(c.n)}</span><span class="rr">${RAR[c.r]}</span><div class="chips">${chips||'<span class="chip na">only counts toward unique buffs/debuffs</span>'}</div></span></button></div>`}).join('')
+    return `<div class="row" data-hero="${esc(c.n)}" style="--rc:var(--r${c.r})"><button class="star${own?' on':''}" data-star="${esc(c.n)}" aria-pressed="${own}" aria-label="${own?'Remove from':'Add to'} my roster" title="${own?'In my roster':'Add to my roster'}">${own?'★':'☆'}</button><button class="pick" data-add="${esc(c.n)}" ${full?'disabled':''}>${allDone&&!g?`<span class="sc${o?'':' z'}" title="optional trials from other weeks">+${o}</span>`:`<span class="sc${g?'':' z'}">+${g}</span>`}<span><span class="nm">${esc(c.n)}</span><span class="rr">${RAR[c.r]}</span><div class="chips">${chips||'<span class="chip na">only counts toward unique buffs/debuffs</span>'}</div></span></button></div>`}).join('')
     :`<p style="color:var(--mute)">${mineOnly&&!ROSTER.size?'Your roster is empty. Turn off My roster, search your heroes by name and tap ☆ to add them.':q||need?'No champion matches.':'Nothing left to cover. Fill the free slots with anyone you like, or open the optional trials below.'}</p>`;
 }
 function missingItems(s,trials){

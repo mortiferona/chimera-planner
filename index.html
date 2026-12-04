@@ -122,6 +122,15 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
 .st{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.st th{color:var(--gold);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid #2c3650}.st td{padding:8px;border-bottom:1px solid #1d2536;vertical-align:top}.st td:first-child{font-weight:700;color:#f0d58a;white-space:nowrap}
 .stats .src{font-size:12px;color:var(--mute);margin:6px 0 0}.stats .src a{color:var(--gold)}
 @media(max-width:640px){.st th:nth-child(4),.st td:nth-child(4){display:none}}
+.plan{margin-top:14px}.plan .sm{font-size:14px;color:var(--mute);margin:0 0 10px}
+.pin{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:6px 10px;align-items:center;max-width:520px;font-size:14px}
+.pin .h{color:var(--gold);font-size:12px;font-weight:600}
+.pin input{width:100%;box-sizing:border-box;background:#0d121c;border:1px solid #2c3650;color:var(--ink);border-radius:8px;padding:8px;font:14px Inter;min-height:40px}
+.pform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.pform>div{border:1px solid #2c3650;border-radius:12px;padding:12px 14px;background:#0f1420}
+.pform h3{margin:0 0 6px;font:700 16px Cardo,serif;color:#f0d58a}
+.pform p{margin:4px 0;font-size:14px;line-height:1.45}.pform .tg{color:#ffcf7a;font-weight:700}.pform .mu{color:var(--mute)}
+@media(max-width:700px){.pform{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -153,8 +162,13 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
     </section>
     <section class="panel sum" id="sum"></section>
   </div>
+  <section class="panel plan" id="plan">
+    <h2>5. Battle plan for your team</h2>
+    <div id="planin"></div>
+    <div id="planout"></div>
+  </section>
   <section class="panel stats">
-    <h2>5. Stat guide for UNM</h2>
+    <h2>6. Stat guide for UNM</h2>
     <p class="sm">Chimera UNM has <b>305 SPD</b>. Your skills only work if your stats let them land. Rule of thumb: <b>ACC = boss RES + 25</b> to land debuffs, <b>RES = boss ACC + 125</b> to resist its debuffs.</p>
     <table class="st">
       <tr><th>Form</th><th>Boss RES / ACC</th><th>Your ACC</th><th>Your RES to resist</th><th>Watch out</th></tr>
@@ -1329,10 +1343,45 @@ function renderAsk(){ const a=$('ask');
   a.className='ask pending';document.body.classList.add('locked');
   a.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Do you need a Reviver?"><div class="ic">♻</div><div class="q">Do you need a Reviver?</div><div class="sub">Answer this first. Most teams cannot clear all 9 trials without one. Pick <b>Yes</b> and Hero 1 suggestions will show only revivers, best for this week's trials on top.</div><div class="btns"><button class="ans${revMode==='need'?' on':''}" data-rev="need">Yes, I need a Reviver</button><button class="ans${revMode==='skip'?' on':''}" data-rev="skip">No, I can manage without</button></div></div>`;
 }
+
+let STATS=store.get('cp-stats',{});
+const isDebuffer=c=>[...c.e].some(e=>e.startsWith('debuff:'));
+const isBuffer=c=>[...c.e].some(e=>e.startsWith('buff:'));
+function renderPlanIn(){
+  const t=team.filter(Boolean);
+  if(!t.length){$('planin').innerHTML='<p class="sm">Pick your heroes above. Then this shows, for each Chimera form, which of your heroes it goes after and what to fix.</p>';return}
+  $('planin').innerHTML=`<p class="sm">Optional: type each hero's <b>Crit DMG %</b> and <b>DEF</b> from your game (hero screen). Ram and Lion pick their target by these stats. Saved only in this browser.</p><div class="pin"><span class="h">Hero</span><span class="h">C.DMG %</span><span class="h">DEF</span>${t.map(c=>{const v=STATS[c.n]||{};return `<span>${esc(c.n)}</span><input inputmode="numeric" aria-label="${esc(c.n)} Crit DMG" data-st="cd" data-n="${esc(c.n)}" value="${v.cd??''}" placeholder="e.g. 150"><input inputmode="numeric" aria-label="${esc(c.n)} DEF" data-st="def" data-n="${esc(c.n)}" value="${v.def??''}" placeholder="e.g. 3000">`}).join('')}</div>`;
+}
+function pickBy(t,k,dir){
+  const v=t.map(c=>({c,x:parseFloat((STATS[c.n]||{})[k])}));
+  if(v.some(o=>isNaN(o.x)))return null;
+  v.sort((a,b)=>dir*(a.x-b.x));return v;
+}
+function renderPlanOut(){
+  const t=team.filter(Boolean);
+  if(!t.length){$('planout').innerHTML='';return}
+  const N=c=>`<span class="tg">${esc(c.n)}</span>`,list=a=>a.length?a.map(N).join(', '):'<span class="mu">none</span>';
+  const deb=t.filter(isDebuffer),rev=t.filter(c=>c.e.has('mechanic:Revive')),buf=t.filter(isBuffer);
+  const accFor=f=>{const ts=(TR[CUR]||{})[f]||[],keys=new Set(),cnt=ts.some(x=>x.needs.some(n=>n.count&&n.count.includes('debuffs')));
+    ts.forEach(x=>x.needs.forEach(n=>(n.all||n.any||[]).forEach(k=>{k=ALIAS[k]||k;if(k.startsWith('debuff:'))keys.add(k)})));
+    return deb.filter(c=>cnt||[...c.e].some(e=>keys.has(e)));};
+  const acc=(n,f)=>{const d=accFor(f);return d.length?`<p>Debuffing for this week's ${f} trials, needs <b>${n}+ ACC</b>: ${list(d)}</p>`:`<p class="mu">No debuffs needed for this week's ${f} trials.</p>`};
+  const r=pickBy(t,'cd',1),l=pickBy(t,'def',-1);
+  const ram=r?`<p>Duels ${N(r[0].c)} (lowest C.DMG, ${r[0].x}%). That hero takes 50% more damage from the Chimera.</p>${r.length>1?`<p class="mu">If ${esc(r[0].c.n)} can't take it, raise their C.DMG above ${r[1].x}% (${esc(r[1].c.n)}) or lower your tank's C.DMG so the duel lands on the tank.</p>`:''}`
+    :'<p class="mu">Targets your hero with the <b>lowest Crit DMG</b> and hits them 50% harder. Type C.DMG for all heroes above to see who.</p>';
+  const lion=l?`<p>Hunter's Gaze goes on ${N(l[0].c)} (highest DEF, ${l[0].x}) for 3 turns.</p>${l.length>1?`<p class="mu">Want it on someone else? They need more than ${l[0].x} DEF. ${esc(l[0].c.n)} should be able to survive focused hits.</p>`:''}`
+    :'<p class="mu">Marks your hero with the <b>highest DEF</b> with Hunter\'s Gaze for 3 turns. Type DEF for all heroes above to see who.</p>';
+  $('planout').innerHTML=`<div class="pform">
+  <div><h3>Ram</h3>${ram}${acc(475,'Ram')}</div>
+  <div><h3>Lion</h3>${lion}${acc(425,'Lion')}</div>
+  <div><h3>Viper</h3><p>Each death puts Necrosis (5% MAX HP per turn) on all survivors. Nobody may drop.</p><p>Your revivers: ${list(rev)}${rev.length?'':' <b style="color:#ff8a7a">· nobody can bring a hero back</b>'}</p>${acc(450,'Viper')}</div>
+  <div><h3>Ultimate</h3><p>Takes 10% less damage for each of your heroes without buffs (up to 50%). Keep buffs on everyone.</p><p>Your buffers: ${list(buf)}</p><p class="mu">Every debuffer needs <b>425+ ACC</b> here.</p></div></div>`;
+}
+document.addEventListener('input',e=>{const f=e.target.closest('[data-st]');if(!f)return;const n=f.dataset.n,v=f.value.replace(/[^\d.]/g,'');(STATS[n]=STATS[n]||{})[f.dataset.st]=v===''?undefined:v;store.set('cp-stats',STATS);renderPlanOut()});
 function render(){
   renderAsk();
   const s=effOf(team),trials=allTrials(CUR),opt=CYCLE.filter(w=>w!==CUR).flatMap(allTrials);
-  renderWeeks();renderPuzzle('puzzle',[CUR],s);renderSlots(s,trials);renderSum(s,trials);renderList(s,trials,opt);
+  renderWeeks();renderPuzzle('puzzle',[CUR],s);renderSlots(s,trials);renderSum(s,trials);renderList(s,trials,opt);renderPlanIn();renderPlanOut();
   $('mine').classList.toggle('on',mineOnly);$('mine').setAttribute('aria-pressed',mineOnly);$('mine').textContent=`★ My roster${ROSTER.size?' ('+ROSTER.size+')':''}`;
   renderPuzzle('optional',CYCLE.filter(w=>w!==CUR),s);
 }

@@ -1,0 +1,410 @@
+Abbess|8
+Acelin the Stalwart|8
+Acrizia|10
+Admiral Blacktusk|9
+Ailil|7
+Aina|8
+Alatreon Blademaster|8
+Alaz the Sunbearer|10
+Aleksandr the Sharpshooter|7
+Alsgor Crimsonhorn|7
+Altan|7|R
+Amoch the First Satrap|9
+Anax|8
+Anaxia the Reborn|7
+Androc the Glorious|9
+Aphidus the Hivelord|9
+Arachoa Moonspinner|10
+Aragaz Wyldking|8
+Arashi the Riptide|7
+Arbais the Stonethorn|9|R
+Arbiter|8|R
+Archbishop Pinthroy|8
+Arne the White|9
+Artak|7
+Ash’nar Dragonsoul|9
+Authoratrix Lamasu|10
+Bad-el-Kazar|8
+Baerd the Broad|7
+Balar the Lost|8
+Bambus Fourleaf|8
+Basileus Roanas|7
+Basim Ibn Ishaq|7
+Battlesage|5|R
+Bayek|9
+Belanor|8
+Belletar Mage-slayer|8|R
+Belz the Reckoner|8
+Big 'Un|7
+Bivald of the Thorn|7
+Bladechorister Caldor|9
+Blind Seer|7|R
+Bloodfeather|7
+Blood Marchioness Mina|8
+Bolint Freewalker|8
+Boragar the Elder|7
+Bovos Sharphorn|7
+Brakus the Shifter|7
+Broadmaw|6|R
+Caoilte the Asharrow|7
+Cardiel|9|R
+Cardinal|4|R
+Cecilia the Red Hope|10
+Celendiel the Opal Guardian|9
+Chaagur|8
+Chalco the Blind|10
+Cheshire Cat|7
+Chronicler Adelyn|7
+Cillian the Lucky|7
+Cinda Forgeheart|10
+Claidna|9
+Cleopterix|7
+Corvis the Corruptor|8
+Countess Lix|8
+Craklin the Blackened|8
+Crimson Helm|2|R
+Crohnam|7
+Cruetraxa|8
+Cupidus|7
+Danag Skullreap|7
+Dawncaller Sabitha|7|R
+Deacon Armstrong|7
+Delver|7
+Demytha|7
+Dhukk the Pierced|8
+Diamant Coppercoin|7
+Djamarsa|6|R
+Donatello|8
+Doompriest|7
+Dorothy Gale|8
+Dracomorph|8
+Drexthar Bloodtwin|7
+Drokgul the Gaunt|7
+Duchess Lilitu|9|R
+Duhr the Hungerer|7|R
+Dune Herald Zaharis|9
+Dune Lord Greggor|8
+Elva Autumnborn|10|R
+Embrys the Anomaly|7
+Emic Trunkheart|7
+Eostrid Dreamsong|9
+Esme the Dancer|8
+Exemplar|7
+Ezio Auditore|8
+Fahrakin the Fat|9
+Falmond Mournsword|7
+Fang Cleric|5|R
+Fayne|8
+Fenax|8
+Firrol the Barkhorn|10
+Fjorad Wolfheart|8
+Folan Silverhart|8
+Foli|8
+Fortus|7
+Freyja Fateweaver|8
+Frolni the Mechanist|7
+Frostbringer|7
+Fu-Shan|7
+Fyna, Blade of Aravia|10
+Gaellut, Son of the Pact|9
+Gala Longbraids|8
+Galapo the Recluse|6|R
+Galleus Bloodcrest|9|R
+Gamuran|6|R
+Gaspard the Accused|8|R
+Geargrinder|5|R
+Genzin|7
+Geomancer|8
+Georgid the Breaker|7
+Gharol Bloodmaul|9
+Giath the Truthshield|8
+Gizmak the Terrible|9
+Glaicad of the Meltwater|10|R
+Glorious Pallas|10|R
+Gnishak Verminlord|8
+Gnut|10
+Godseeker Aniri|7|R
+Golden Reaper|7
+Gomlok Skyhide|8
+Gorgorab|7|R
+Graazur Irongut|9
+Gracchos Turn-drake|9
+Grand Oak Padraig|9
+Granyt Doorkeep|9
+Greathoof Loriaca|8
+Grinner|4|R
+Gwyndolin the Silent|9
+Gwynneth|8
+Hakkorhn Smashlord|7
+Harima|10
+Haruspex|5|R
+Harvest Jack|7
+Heinrik Demondoom|9
+Helicath|8
+He-Man|8
+Hierophant Lazarius|9|R
+High Keeper Prysma|8
+Highmother Maud|9|R
+Hilvi the Rime-called|8|R
+Hoforees the Tusked|6|R
+Holguk of the Hallowsights|9|R
+Holsring|8
+Hotatsu|7
+Hurndig|8
+Inithwe Bloodtwin|7
+Inquisitor Shamael|8
+Iron Brago|8
+Ishiyama the Immovable|8
+Iudex Artor|7|R
+Jagg Bonesaw|7
+Jarang|7
+Jareg|7
+Jetni the Giant|8
+Jingwon|8
+Jintoro|8
+Joan the Luminant|9|R
+Kaiden|6|R
+Kaja the Wry|8|R
+Kalvalax|8
+Kantra the Cyclone|8
+Karnage the Anarch|9
+Kassandra|8
+Kawn Branchbreaker|8
+Keberon the Underflame|8
+Keeyra the Watcher|7
+Kellan the Shrike|7
+Khamir Scald-eye|9|R
+Khoronar|7
+Kinagashi|6|R
+King Gallcobar|8
+Klaazag Keyhulk|10
+Klodd Beastfeeder|7
+Komidus Darksmile|7
+Konstantin the Dayborn|8
+Korugar Death-Bell|8
+Kosk of Two Skins|9
+Kreela Witch-Arm|8
+Krisk the Ageless|10
+Kro’khad the Throatripper|9
+Kurosa the Covetous|9
+Kyoku|8
+Lady Annabelle|7
+Lady Kimi|8
+Lady Mikage|10
+Lady Noelle|9|R
+Lady of Ireth|7
+Lanakis the Chosen|7
+Legate Teox|10
+Leminisi the Gold-wing|7
+Leonardo|8
+Leorius the Proud|8
+Lightsworn|7|R
+Little Miss Annie|8
+Lonatharil|8
+Longbeard|8
+Lord Champfort|7
+Losan K’Leth|8
+Lugan the Steadfast|7
+Luria|7
+Lydia the Deathsiren|10|R
+Lysanthir Beastbane|8
+Lyssandra|7
+Madame Serris|7
+Mad Hatter|9
+Magister|1|R
+Malkith Bloodflock|6|R
+Maneater|7
+Marichka the Unbreakable|9|R
+Marius the Gallant|10
+Martyr|8
+Masahiro the Bell Monk|9|R
+Ma'Shalled|8
+Master Butcher|4|R
+Maulie Tankard|8|R
+Mausoleum Mage|7
+Mavara the Web Diviner|10|R
+Meatcarver Tolog|4|R
+Melga Steelgirdle|7|R
+Merouka|1|R
+Mezomel Luperfang|7
+Michelangelo|8
+Michinaki|9
+Mighty Ukko|9|R
+Minaya|8
+Mistress of Hymns|5|R
+Mistrider Daithi|7
+Mithrala Lifebane|9
+Morag Bronzelock|7
+Morrigaine|8
+Mother Cybele|7|R
+Nais the Shadowthief|8|R
+Narma the Returned|7
+Nekhret the Great|8
+Nekmo Thaar|10
+Nell Blackteeth|9
+Niamhe, Spear of Nyresa|9
+Night Queen Krixia|9
+Ninja|10
+Noldua the Gloaming|8|R
+Norog|7
+Odin Faefather|8
+Oella|8
+Old Ghrukkus|7
+Old Hermit Jorrg|7|R
+Onryo Ieyasu|9
+Opardin Clanfather|8
+Orynyx Mindcrawler|7
+Osgrun the Defiler|8
+Owein Winterflame|8
+Packmaster Shy'ek|8
+Pelops the Victor|9
+Pheidi Tealcrest|9
+Phemo the Shepherd|7
+Phranox|7
+Polara Fireheart|9|R
+Pontiff Augustin|7
+Praeva the Slitherer|9|R
+Predator|7
+Primus Atalact|7
+Pythion|9|R
+Queen of Hearts|8
+Quintus the Triumphant|8
+Ragash|8
+Raglin|8|R
+Rakka Viletide|9|R
+Ramantu Drakesblood|9
+Raphael|7
+Rathalos Blademaster|8
+Razelvarg|9
+Rearguard Sergeant|7
+Rector Drath|7|R
+Reliquary Tender|7|R
+Rhaia the Mourned|7
+Rhazin Scarhide|9
+Rian the Conjurer|7|R
+Riho Bonespear|10
+R. Nergigante Archer|7
+Ronda|7
+Roshcard the Tower|7
+Rotos the Lost Groom|8
+Roxam|8
+Royal Guard|7
+Ruella|8
+Rugnor Goldgleam|8
+Runekeeper Dazdurk|7
+Sabrael the Distant|7
+Sachi|7
+Sanguine Maria|8
+Sanguinia|7
+Scabrius|7
+Scyl of the Drakes|7|R
+Searsha the Charred|8
+Senna Amberheart|10|R
+Shaman|4|R
+Shamrock|8
+Shemnath|7
+Shredder|8
+Shu-Zhen the Valorous|9
+Sicia Flametongue|8
+Siegehulk|8
+Siegfrund the Nephilim|9|R
+Sigmund the Highshield|8
+Siphi the Lost Bride|9|R
+Sir Artimage|7
+Skartorsis|9
+Skathix|7
+Skeletor|7
+Skimfos the Consumed|7
+Skraank|7
+Skullcrusher|7
+Skull Lord Var-Gall|7
+Sniktraak|8
+Solanar the Gleaming|8
+Stag Knight|8
+Starsage Galathir|10|R
+Stokk the Broken|8
+Stonebound Thisbe|7
+Storm Herald Hekaton|10
+Strategos Islin|7
+Suiren|7
+Sulfuryion|8|R
+Sun Wukong|7
+Supreme Galek|9
+Supreme Kael|8
+Suwai Firstborn|7
+Suzerain Katonn|8
+Swarmspeaker Zyclic|8
+Sydax King-killer|10
+Tagoar|7|R
+Taras the Fierce|9
+Tartarus the Oarsman|8
+Tatura Rimehide|7
+Teela Goremane|7
+Tekteon Fissureflesh|9
+Teodor the Savant|8
+Teshada|6|R
+Tetsuya the Deliverer|9
+Teumesia|8
+Thayla Hammerhorn|10|R
+The Calamitus|10
+The Cowardly Lion|9
+Theodosia the Disgraced|9|R
+The Primogenitor|9
+The Scarecrow|9|R
+The Tin Woodman|10
+Tholin Foulbeard|9
+Thor Faehammer|8
+Tidemaster Dexikos|7|R
+Titus Blackplume|10
+Togron the Conjoined|8
+Tomb Lord|9
+Toshiro the Bloody|10
+Tramaria|8
+Treeshield Knott|5|R
+Tribune Herakletes|8
+Trunda Giltmallet|7
+Tuhanarak|10
+Turvold|8
+Tyrant Ixlimor|7
+Ugir the Wyrmeater|8
+Ultan of the Shell|7
+Ultimate Deathknight|7
+Underpriest Brogni|8
+Ursala the Mourner|8|R
+Ursuga Warcaller|8
+Uugo|8|R
+Uzol of the Jade|9
+Valkanen|7
+Valkyrie|8
+Vallaryn the Equalizer|8
+Varkos Headsplitter|8
+Varl the Destroyer|8
+Vasal of the Seal|7
+Vault Keeper Wixwell|9
+Venalicia Thrallmother|10|R
+Venomage|7
+Venus|9
+Vergumkaar|8
+Vizug the Noxious|8
+Vlad the Nightborn|8
+Vulkanos Fumor|8
+Wallmaster Othorion|9
+Warlord|7
+Whisper|8
+White Dryad Nia|7
+Wight Queen Ankora|9|R
+Wurlim Frostking|8
+Wyrennon the Silken|7|R
+Wythir the Crowned|8
+Xalgaze Fangwall|10
+Xanthe Seaflower|7
+Xena: Warrior Princess|8
+Xenomorph|8
+Xiloco the Encrusted|8|R
+Yelagirna|8
+Yncensa Grail-bearer|10
+Yoshi the Drunkard|8
+Yukimasa, Demon of Ice|7
+Yumeko|8
+Zavia|7
+Zinogre Blademaster|9

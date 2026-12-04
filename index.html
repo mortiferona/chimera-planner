@@ -75,7 +75,10 @@ input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1p
 .note{margin-top:10px;padding:9px 12px;border-radius:10px;border:1px solid #3a4560;background:#141b2a;font-size:13px;color:#c9d1df}
 .note b{color:var(--warn)}
 .ask{margin:6px 0 14px;padding:22px 24px;border-radius:16px;border:2px solid var(--gold);background:linear-gradient(135deg,#2a2210,#141a26 60%);box-shadow:0 0 0 4px rgba(201,162,74,.15);text-align:center}
-.ask.pending{animation:askglow 1.6s ease-in-out infinite}
+.ask.pending{position:fixed;inset:0;z-index:1000;margin:0;border:0;border-radius:0;box-shadow:none;background:radial-gradient(circle at 50% 40%,rgba(42,34,16,.97),rgba(8,11,17,.985) 70%);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.ask .card{max-width:760px;width:100%;padding:40px 28px;border-radius:20px;border:2px solid var(--gold);background:linear-gradient(135deg,#2a2210,#141a26 60%);animation:askglow 1.6s ease-in-out infinite}
+.ask.pending .ic{font-size:64px}.ask.pending .q{font-size:clamp(32px,6vw,52px)}.ask.pending .sub{font-size:17px}.ask.pending .ans{font-size:19px;padding:18px 30px}
+body.locked{overflow:hidden}
 @keyframes askglow{50%{box-shadow:0 0 0 10px rgba(201,162,74,.28)}}
 .ask .ic{font-size:40px;line-height:1}
 .ask .q{font:700 30px Cardo,serif;color:#f0d58a;margin:6px 0 4px}
@@ -1301,9 +1304,9 @@ function renderSum(s,trials){
   <div id="msg" style="font-size:12px;color:var(--mute)"></div>`;
 }
 function renderAsk(){ const a=$('ask');
-  if(revMode&&!askOpen){a.className='ask done';a.innerHTML=`<span class="q">♻ Reviver: <b>${revMode==='skip'?'not needed':'needed, pick one first'}</b></span><button class="chg" data-askopen>Change</button>`;return;}
-  a.className='ask'+(revMode?'':' pending');
-  a.innerHTML=`<div class="ic">♻</div><div class="q">Do you need a Reviver?</div><div class="sub">Answer this first. Most teams cannot clear all 9 trials without one. Pick <b>Yes</b> and Hero 1 suggestions will show only revivers, best for this week's trials on top.</div><div class="btns"><button class="ans${revMode==='need'?' on':''}" data-rev="need">Yes, I need a Reviver</button><button class="ans${revMode==='skip'?' on':''}" data-rev="skip">No, I can manage without</button></div>`;
+  if(revMode&&!askOpen){a.className='ask done';document.body.classList.remove('locked');a.innerHTML=`<span class="q">♻ Reviver: <b>${revMode==='skip'?'not needed':'needed, pick one first'}</b></span><button class="chg" data-askopen>Change</button>`;return;}
+  a.className='ask pending';document.body.classList.add('locked');
+  a.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Do you need a Reviver?"><div class="ic">♻</div><div class="q">Do you need a Reviver?</div><div class="sub">Answer this first. Most teams cannot clear all 9 trials without one. Pick <b>Yes</b> and Hero 1 suggestions will show only revivers, best for this week's trials on top.</div><div class="btns"><button class="ans${revMode==='need'?' on':''}" data-rev="need">Yes, I need a Reviver</button><button class="ans${revMode==='skip'?' on':''}" data-rev="skip">No, I can manage without</button></div></div>`;
 }
 function render(){
   renderAsk();

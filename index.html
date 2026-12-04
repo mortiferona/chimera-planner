@@ -131,6 +131,12 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
 .pform h3{margin:0 0 6px;font:700 16px Cardo,serif;color:#f0d58a}
 .pform p{margin:4px 0;font-size:14px;line-height:1.45}.pform .tg{color:#ffcf7a;font-weight:700}.pform .mu{color:var(--mute)}
 @media(max-width:700px){.pform{grid-template-columns:minmax(0,1fr)}}
+.tb{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:999px;font:700 11px Inter;letter-spacing:.02em}
+.tb.ram{background:#ff7a45;color:#1d0d05}.tb.lion{background:#5aa9ff;color:#06121f}
+.slot.t-ram{box-shadow:0 0 0 2px #ff7a45 inset}.slot.t-lion{box-shadow:0 0 0 2px #5aa9ff inset}.slot.t-ram.t-lion{box-shadow:0 0 0 2px #ff7a45 inset,0 0 0 4px #5aa9ff inset}
+.tgl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0 0;font-size:14px;color:#f6d9a6}
+.tgl a{color:var(--gold)}
+.tg.ram{color:#ff9a6e}.tg.lion{color:#7dbcff}
 </style>
 </head>
 <body>
@@ -149,6 +155,7 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
 
   <h2 style="margin-top:20px">2. Your team</h2>
   <div class="slots" id="slots"></div>
+  <div class="tgl" id="tgl"></div>
 
   <div class="grid2">
     <section class="panel" id="sugg">
@@ -1279,7 +1286,7 @@ function renderSlots(s,trials){
     if(!c)return `<button class="slot" data-i="${i}" aria-label="Add hero to slot ${i+1}"><span class="plus">+</span><span style="font-size:12px;color:var(--mute)">HERO ${i+1}</span></button>`;
     const others=new Set();team.forEach((o,j)=>{if(o&&j!==i)for(const e of o.e)others.add(e)});
     const helps=trials.filter(t=>gain(c,others,[t])>0).map(t=>`[${t.id}]`).join('');
-    return `<div class="slot full" style="--rc:var(--r${c.r})"><button class="x" data-rm="${i}" aria-label="Remove ${esc(c.n)}">×</button><span class="nm">${esc(c.n)}</span><span class="rr">${RAR[c.r]}</span><span class="cv">${helps||'—'}</span></div>`;
+    return `<div class="slot full" data-n="${esc(c.n)}" style="--rc:var(--r${c.r})"><button class="x" data-rm="${i}" aria-label="Remove ${esc(c.n)}">×</button><span class="nm">${esc(c.n)}</span><span class="rr">${RAR[c.r]}</span><span class="cv">${helps||'—'}</span></div>`;
   }).join('');
 }
 function renderList(s,trials,opt){
@@ -1357,6 +1364,16 @@ function pickBy(t,k,dir){
   if(v.some(o=>isNaN(o.x)))return null;
   v.sort((a,b)=>dir*(a.x-b.x));return v;
 }
+
+function markTargets(){
+  const t=team.filter(Boolean),r=pickBy(t,'cd',1),l=pickBy(t,'def',-1);
+  document.querySelectorAll('#slots .slot.full').forEach(el=>{el.classList.remove('t-ram','t-lion');el.querySelectorAll('.tb').forEach(b=>b.remove());
+    const n=el.dataset.n;
+    if(r&&r[0].c.n===n){el.classList.add('t-ram');el.insertAdjacentHTML('beforeend','<span class="tb ram">🐏 RAM DUEL</span>')}
+    if(l&&l[0].c.n===n){el.classList.add('t-lion');el.insertAdjacentHTML('beforeend','<span class="tb lion">🦁 LION GAZE</span>')}});
+  $('tgl').innerHTML=!t.length?'':(r&&l)?'<span class="tb ram">🐏 RAM DUEL</span> lowest Crit DMG, takes +50% damage <span class="tb lion">🦁 LION GAZE</span> highest DEF, marked for 3 turns'
+    :`<span>🐏 Ram and 🦁 Lion targets are not shown yet: <a href="#plan" data-goplan>type C.DMG and DEF for your heroes in section 5</a>${r||l?` (${r?'DEF':'C.DMG'} still missing)`:''}.</span>`;
+}
 function renderPlanOut(){
   const t=team.filter(Boolean);
   if(!t.length){$('planout').innerHTML='';return}
@@ -1367,9 +1384,9 @@ function renderPlanOut(){
     return deb.filter(c=>cnt||[...c.e].some(e=>keys.has(e)));};
   const acc=(n,f)=>{const d=accFor(f);return d.length?`<p>Debuffing for this week's ${f} trials, needs <b>${n}+ ACC</b>: ${list(d)}</p>`:`<p class="mu">No debuffs needed for this week's ${f} trials.</p>`};
   const r=pickBy(t,'cd',1),l=pickBy(t,'def',-1);
-  const ram=r?`<p>Duels ${N(r[0].c)} (lowest C.DMG, ${r[0].x}%). That hero takes 50% more damage from the Chimera.</p>${r.length>1?`<p class="mu">If ${esc(r[0].c.n)} can't take it, raise their C.DMG above ${r[1].x}% (${esc(r[1].c.n)}) or lower your tank's C.DMG so the duel lands on the tank.</p>`:''}`
+  const ram=r?`<p><span class="tb ram">🐏 RAM DUEL</span> ${N(r[0].c).replace('class="tg"','class="tg ram"')} (lowest C.DMG, ${r[0].x}%). That hero takes 50% more damage from the Chimera.</p>${r.length>1?`<p class="mu">If ${esc(r[0].c.n)} can't take it, raise their C.DMG above ${r[1].x}% (${esc(r[1].c.n)}) or lower your tank's C.DMG so the duel lands on the tank.</p>`:''}`
     :'<p class="mu">Targets your hero with the <b>lowest Crit DMG</b> and hits them 50% harder. Type C.DMG for all heroes above to see who.</p>';
-  const lion=l?`<p>Hunter's Gaze goes on ${N(l[0].c)} (highest DEF, ${l[0].x}) for 3 turns.</p>${l.length>1?`<p class="mu">Want it on someone else? They need more than ${l[0].x} DEF. ${esc(l[0].c.n)} should be able to survive focused hits.</p>`:''}`
+  const lion=l?`<p><span class="tb lion">🦁 LION GAZE</span> ${N(l[0].c).replace('class="tg"','class="tg lion"')} (highest DEF, ${l[0].x}) for 3 turns.</p>${l.length>1?`<p class="mu">Want it on someone else? They need more than ${l[0].x} DEF. ${esc(l[0].c.n)} should be able to survive focused hits.</p>`:''}`
     :'<p class="mu">Marks your hero with the <b>highest DEF</b> with Hunter\'s Gaze for 3 turns. Type DEF for all heroes above to see who.</p>';
   $('planout').innerHTML=`<div class="pform">
   <div><h3>Ram</h3>${ram}${acc(475,'Ram')}</div>
@@ -1377,11 +1394,11 @@ function renderPlanOut(){
   <div><h3>Viper</h3><p>Each death puts Necrosis (5% MAX HP per turn) on all survivors. Nobody may drop.</p><p>Your revivers: ${list(rev)}${rev.length?'':' <b style="color:#ff8a7a">· nobody can bring a hero back</b>'}</p>${acc(450,'Viper')}</div>
   <div><h3>Ultimate</h3><p>Takes 10% less damage for each of your heroes without buffs (up to 50%). Keep buffs on everyone.</p><p>Your buffers: ${list(buf)}</p><p class="mu">Every debuffer needs <b>425+ ACC</b> here.</p></div></div>`;
 }
-document.addEventListener('input',e=>{const f=e.target.closest('[data-st]');if(!f)return;const n=f.dataset.n,v=f.value.replace(/[^\d.]/g,'');(STATS[n]=STATS[n]||{})[f.dataset.st]=v===''?undefined:v;store.set('cp-stats',STATS);renderPlanOut()});
+document.addEventListener('input',e=>{const f=e.target.closest('[data-st]');if(!f)return;const n=f.dataset.n,v=f.value.replace(/[^\d.]/g,'');(STATS[n]=STATS[n]||{})[f.dataset.st]=v===''?undefined:v;store.set('cp-stats',STATS);renderPlanOut();markTargets()});
 function render(){
   renderAsk();
   const s=effOf(team),trials=allTrials(CUR),opt=CYCLE.filter(w=>w!==CUR).flatMap(allTrials);
-  renderWeeks();renderPuzzle('puzzle',[CUR],s);renderSlots(s,trials);renderSum(s,trials);renderList(s,trials,opt);renderPlanIn();renderPlanOut();
+  renderWeeks();renderPuzzle('puzzle',[CUR],s);renderSlots(s,trials);renderSum(s,trials);renderList(s,trials,opt);renderPlanIn();renderPlanOut();markTargets();
   $('mine').classList.toggle('on',mineOnly);$('mine').setAttribute('aria-pressed',mineOnly);$('mine').textContent=`★ My roster${ROSTER.size?' ('+ROSTER.size+')':''}`;
   renderPuzzle('optional',CYCLE.filter(w=>w!==CUR),s);
 }

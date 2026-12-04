@@ -1293,7 +1293,7 @@ function renderList(s,trials,opt){
   const q=$('q').value.trim().toLowerCase(),full=team.every(Boolean),inTeam=new Set(team.filter(Boolean).map(c=>c.n));
   if(need&&!MISSING.some(m=>m.label===need.label))need=null;
   const base=mineOnly?CH.filter(c=>ROSTER.has(c.n)):CH;
-  const revFirst=revMode!=='skip'&&!has(s,'mechanic:Revive')&&!full;
+  const revFirst=revMode!=='skip'&&!has(s,'mechanic:Revive')&&!full&&!q;
   const allDone=!full&&!revFirst&&!missingItems(s,trials).length;
   const rows=base.filter(c=>!inTeam.has(c.n)&&rarOn.has(c.r)&&(!q||c.n.toLowerCase().includes(q))&&(!need||fits(c,need,s))&&(!revFirst||c.e.has('mechanic:Revive')))
     .map(c=>({c,g:gain(c,s,trials),o:gain(c,s,opt)}))

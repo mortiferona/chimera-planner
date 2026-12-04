@@ -1195,7 +1195,7 @@ const rarOn=new Set([2,3,4,5]);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const ROSTER=new Set(store.get('cp-roster',[]));let mineOnly=store.get('cp-mine',false);
 let need=null,MISSING=[];
-let revMode=store.get('cp-rev',null),askOpen=false; /* null = not answered yet (treated as needing a reviver), 'need' or 'skip' */
+let revMode=null,askOpen=false; /* asked again on every page load */ /* null = not answered yet (treated as needing a reviver), 'need' or 'skip' */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1319,7 +1319,7 @@ document.addEventListener('click',e=>{
   const st=e.target.closest('[data-star]');if(st){const n=st.dataset.star;ROSTER.has(n)?ROSTER.delete(n):ROSTER.add(n);store.set('cp-roster',[...ROSTER]);render();return}
   const mi=e.target.closest('[data-miss]');if(mi){const it=MISSING[+mi.dataset.miss];need=need&&need.label===it.label?null:it;render();$('sugg').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.closest('[data-clear]')){need=null;render();return}
-  const rv=e.target.closest('[data-rev]');if(rv){revMode=rv.dataset.rev;askOpen=false;store.set('cp-rev',revMode);render();$('slots').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const rv=e.target.closest('[data-rev]');if(rv){revMode=rv.dataset.rev;askOpen=false;render();$('slots').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.closest('[data-askopen]')){askOpen=true;renderAsk();return}
   if(e.target.id==='mine'){mineOnly=!mineOnly;store.set('cp-mine',mineOnly);render();return}
   if(e.target.id==='png'){savePng();return}

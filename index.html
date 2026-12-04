@@ -74,6 +74,8 @@ input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1p
 .filt button{background:none;border:0;cursor:pointer;font-size:14px;min-width:24px;min-height:24px}
 .note{margin-top:10px;padding:9px 12px;border-radius:10px;border:1px solid #3a4560;background:#141b2a;font-size:13px;color:#c9d1df}
 .note b{color:var(--warn)}
+.bigwarn{margin-top:14px;padding:14px 16px;border-radius:12px;border:2px solid #e5473f;background:rgba(229,71,63,.14);color:#ffd6d3;font-size:15px;line-height:1.4}
+.bigwarn strong{display:block;font:700 22px Cardo,serif;color:#ff8a82;margin-bottom:4px}
 .rost{font:600 13px Inter;padding:8px 12px;border-radius:9px;border:1px solid #2c3650;background:none;color:var(--mute);cursor:pointer;min-height:44px}
 .rost.on{border-color:var(--gold);color:var(--gold)}
 .tr.pv{border-color:var(--gold);box-shadow:0 0 0 2px rgba(216,180,90,.55);animation:pv 1.1s ease-in-out infinite}
@@ -1152,7 +1154,10 @@ const EFF=["debuff:Block Buffs","debuff:Block Revive","debuff:Decrease DEF","deb
 const RAR=["Common","Uncommon","Rare","Epic","Legendary","Mythical"];
 const ALIAS={"mechanic:Counterattack":"buff:Counterattack"};
 const CH=document.getElementById('db').textContent.trim().split('\n').map(l=>{const [n,r,c]=l.split('|');const e=new Set();for(const ch of c.replace(/~/g,''))e.add(EFF[ch.charCodeAt(0)-48]);return{n,r:+r,e}});
-const KNOWN=new Set(EFF);
+/* champions with an active Revive skill, per ayumilove.net revive list (updated 2026-11-29) */
+const REVIVERS=new Set("Siegfrund the Nephilim|Starsage Galathir|Theodosia the Disgraced|Arbiter|Belletar Mage Slayer|Blind Seer|Duchess Lilitu|Glaicad of the Meltwater|Glorious Pallas|Highmother Maud|Hilvi the Rime Called|Holguk of the Hallowsights|Kaja the Wry|Khamir Scald Eye|Lady Noelle|Marichka the Unbreakable|Masahiro the Bell Monk|Mighty Ukko|Noldua the Gloaming|Pythion|Rakka Viletide|Senna Amberheart|Skartorsis|Sulfuryion|Thayla Hammerhorn|Venalicia Thrallmother|Cardinal|Djamarsa|Gorgorab|Tagoar|Ursala the Mourner|Uugo|Lydia the Deathsiren|Hierophant Lazarius|Skull Lord Var-Gall|Master Butcher|Arne the White|Blood Marchioness Mina|Conan the Barbarian|Crohnam|Solanar the Gleaming|Sun Wukong|The Scarecrow|Xenomorph|Bushi|Skullcrown|Nais the Shadowthief|Altan|Astralon|Gaspard the Accused|Odin Faefather|Tribune Herakletes|Broadmaw|Duhr the Hungerer|Hoforees the Tusked|Kaiden|Malkith Bloodflock|Melga Steelgirdle|Mistress of Hymns|Old Hermit Jorrg|Reinbeast|Teshada|Tidemaster Dexikos|Yelagirna|Hospitaller|Treeshield Knott|Ba Satha|King Garog|Mother Cybele|Urost the Soulcage|Akoth the Seared|Brakus the Shifter|Minaya|Nogdar the Headhunter|Tormin the Cold|Alika|Basilisk|Sikara|Torturehelm|Daywalker|Joan the Luminant|Elva Autumnborn|Gamuran|High Keeper Prysma|Iudex Artor|Maulie Tankard|Mavara the Web Diviner|Praeva the Slitherer|Raglin|Scyl of the Drakes|Siphi the Lost Bride|Wight Queen Ankora|Xiloco the Encrusted|Dawncaller Sabitha|Fang Cleric|Galapo the Recluse|Godseeker Aniri|Kinagashi|Rector Drath|Rian the Conjurer|Shaman|Wyrennon the Silken|Geargrinder|Grinner|Haruspex|Meatcarver Tolog|Reliquary Tender".split('|').map(s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')));
+for(const c of CH)if(REVIVERS.has(c.n.toLowerCase().replace(/[^a-z0-9]/g,'')))c.e.add('mechanic:Revive');
+const KNOWN=new Set([...EFF,'mechanic:Revive']);
 const lbl=s=>s.split(':')[1];
 const T=(id,d,text,needs,check)=>({id,d,text,needs,check});
 const A=(...x)=>({all:x}),O=(...x)=>({any:x}),C=(count,min)=>({count,min});
@@ -1264,6 +1269,7 @@ function renderSum(s,trials){
   MISSING=missingItems(s,trials);
   const pending=[...new Set(skill.filter(t=>!trialDone(t,s)).flatMap(t=>trialChips(t,s).filter(c=>c.na&&!c.ok).map(c=>c.t)))];
   const names=new Set(team.filter(Boolean).map(c=>c.n)),notes=[];
+  const noRev=team.every(Boolean)&&!has(s,'mechanic:Revive');
   if(CUR==='right'&&has(s,'buff:Block Debuffs'))notes.push('<b>Viper [9]:</b> Block Debuffs blocks debuffs instead of letting your team resist them. Let it run out before you go for "Resist 20 debuffs".');
   if(names.has('Titus Blackplume')&&!names.has('Vault Keeper Wixwell'))notes.push('<b>Titus</b> scales his damage off Shields. For Chimera, Vault Keeper Wixwell is the only realistic Shield grower (Brogni and Bloodshield are not viable there).');
   if(names.has('Admiral Blacktusk'))notes.push('<b>Admiral Blacktusk</b>: his Unity skills grow with Dwarf allies. The team-wide Stone Skin (useful for Ram [3]) needs 3 other Dwarves.');
@@ -1271,6 +1277,7 @@ function renderSum(s,trials){
   const n=team.filter(Boolean).length;
   $('sum').innerHTML=`<h2>4. Coverage</h2><div class="big">${done.length}/${skill.length}</div><div style="color:var(--mute)">trials covered by skills · ${n}/5 heroes</div>
   ${MISSING.length||pending.length?`<div style="margin:12px 0 6px;font-weight:600">Still missing <span style="font-weight:400;color:var(--mute);font-size:12px">· tap to filter heroes</span></div><div>${MISSING.map((m,i)=>`<button class="mchip${need&&need.label===m.label?' on':''}" data-miss="${i}">${esc(m.label)}</button>`).join('')}${pending.map(p=>`<span class="chip na" title="Not in the database yet" style="margin:0 6px 6px 0;display:inline-block">${esc(p)}</span>`).join('')}</div>`:'<p style="color:var(--green);font-weight:600">All 9 trials covered. Check the ⚠ notes in battle.</p>'}
+  ${noRev?'<div class="bigwarn" role="alert"><strong>⚠ No Reviver in your team</strong>Nobody in this team can revive. One death in Viper form stacks Necrosis on the rest of the team, and the Chimera can wipe you. Swap someone for a champion with a Revive skill.</div>':''}
   ${notes.map(x=>`<div class="note">⚠ ${x}</div>`).join('')}
   ${n&&stuck.length?`<div class="alert">⚠ ${team.some(c=>!c)?'With the slots left, no combination in the database closes':'This team does not close'} trial ${stuck.map(t=>'['+t.id+']').join(' ')}. Swap a hero that adds little.</div>`:''}
   <div class="ctrl" style="margin-top:14px"><button class="btn" id="png">Save PNG</button><button class="btn ghost" id="copy">Copy team</button><button class="btn ghost" id="reset">Clear</button></div>

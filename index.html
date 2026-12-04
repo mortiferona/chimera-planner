@@ -74,10 +74,19 @@ input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1p
 .filt button{background:none;border:0;cursor:pointer;font-size:14px;min-width:24px;min-height:24px}
 .note{margin-top:10px;padding:9px 12px;border-radius:10px;border:1px solid #3a4560;background:#141b2a;font-size:13px;color:#c9d1df}
 .note b{color:var(--warn)}
-.ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--gold2);background:var(--panel)}
-.ask .q{font-weight:600;margin-right:auto}
-.ask .ans{font:600 14px Inter;padding:10px 14px;border-radius:10px;border:1px solid #2c3650;background:none;color:var(--ink);cursor:pointer;min-height:44px}
+.ask{margin:6px 0 14px;padding:22px 24px;border-radius:16px;border:2px solid var(--gold);background:linear-gradient(135deg,#2a2210,#141a26 60%);box-shadow:0 0 0 4px rgba(201,162,74,.15);text-align:center}
+.ask.pending{animation:askglow 1.6s ease-in-out infinite}
+@keyframes askglow{50%{box-shadow:0 0 0 10px rgba(201,162,74,.28)}}
+.ask .ic{font-size:40px;line-height:1}
+.ask .q{font:700 30px Cardo,serif;color:#f0d58a;margin:6px 0 4px}
+.ask .sub{color:var(--mute);max-width:640px;margin:0 auto 16px;font-size:15px}
+.ask .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ask .ans{font:700 17px Inter;padding:14px 26px;border-radius:12px;border:2px solid #3a4560;background:#101522;color:var(--ink);cursor:pointer;min-height:54px}
+.ask .ans:hover{border-color:var(--gold)}
 .ask .ans.on{border-color:var(--gold);background:linear-gradient(#f0d58a,#c9a24a);color:#1b1407}
+.ask.done{display:flex;align-items:center;gap:12px;padding:10px 16px;text-align:left;border-width:1px;box-shadow:none;background:var(--panel)}
+.ask.done .q{font:600 15px Inter;color:var(--ink);margin:0 auto 0 0}
+.ask.done .chg{font:600 14px Inter;background:none;border:1px solid #2c3650;color:var(--gold);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
 .bigwarn{margin-top:14px;padding:14px 16px;border-radius:12px;border:2px solid #e5473f;background:rgba(229,71,63,.14);color:#ffd6d3;font-size:15px;line-height:1.4}
 .bigwarn strong{display:block;font:700 22px Cardo,serif;color:#ff8a82;margin-bottom:4px}
 .rost{font:600 13px Inter;padding:8px 12px;border-radius:9px;border:1px solid #2c3650;background:none;color:var(--mute);cursor:pointer;min-height:44px}
@@ -114,6 +123,7 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
   <p class="tag">Build one UNM team that clears this week's 9 mythical trials. Everything runs in your browser.</p>
 
   <div class="weeks" id="weeks"></div>
+  <div class="ask" id="ask"></div>
 
   <section class="panel gold">
     <h2>1. This week's puzzle</h2>
@@ -121,7 +131,6 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
   </section>
 
   <h2 style="margin-top:20px">2. Your team</h2>
-  <div class="ask" id="ask"></div>
   <div class="slots" id="slots"></div>
 
   <div class="grid2">
@@ -1186,7 +1195,7 @@ const rarOn=new Set([2,3,4,5]);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const ROSTER=new Set(store.get('cp-roster',[]));let mineOnly=store.get('cp-mine',false);
 let need=null,MISSING=[];
-let revMode=store.get('cp-rev',null); /* null = not answered yet (treated as needing a reviver), 'need' or 'skip' */
+let revMode=store.get('cp-rev',null),askOpen=false; /* null = not answered yet (treated as needing a reviver), 'need' or 'skip' */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1290,8 +1299,10 @@ function renderSum(s,trials){
   <div class="ctrl" style="margin-top:14px"><button class="btn" id="png">Save PNG</button><button class="btn ghost" id="copy">Copy team</button><button class="btn ghost" id="reset">Clear</button></div>
   <div id="msg" style="font-size:12px;color:var(--mute)"></div>`;
 }
-function renderAsk(){
-  $('ask').innerHTML=`<span class="q">Can you manage without a Reviver?</span><button class="ans${revMode!=='skip'?' on':''}" data-rev="need">No, start with a Reviver</button><button class="ans${revMode==='skip'?' on':''}" data-rev="skip">Yes, skip it</button>`;
+function renderAsk(){ const a=$('ask');
+  if(revMode&&!askOpen){a.className='ask done';a.innerHTML=`<span class="q">♻ Reviver: <b>${revMode==='skip'?'not needed':'needed, pick one first'}</b></span><button class="chg" data-askopen>Change</button>`;return;}
+  a.className='ask'+(revMode?'':' pending');
+  a.innerHTML=`<div class="ic">♻</div><div class="q">Do you need a Reviver?</div><div class="sub">Answer this first. Most teams cannot clear all 9 trials without one. Pick <b>Yes</b> and Hero 1 suggestions will show only revivers, best for this week's trials on top.</div><div class="btns"><button class="ans${revMode==='need'?' on':''}" data-rev="need">Yes, I need a Reviver</button><button class="ans${revMode==='skip'?' on':''}" data-rev="skip">No, I can manage without</button></div>`;
 }
 function render(){
   renderAsk();
@@ -1307,7 +1318,8 @@ document.addEventListener('click',e=>{
   const st=e.target.closest('[data-star]');if(st){const n=st.dataset.star;ROSTER.has(n)?ROSTER.delete(n):ROSTER.add(n);store.set('cp-roster',[...ROSTER]);render();return}
   const mi=e.target.closest('[data-miss]');if(mi){const it=MISSING[+mi.dataset.miss];need=need&&need.label===it.label?null:it;render();$('sugg').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.closest('[data-clear]')){need=null;render();return}
-  const rv=e.target.closest('[data-rev]');if(rv){revMode=rv.dataset.rev;store.set('cp-rev',revMode);render();return}
+  const rv=e.target.closest('[data-rev]');if(rv){revMode=rv.dataset.rev;askOpen=false;store.set('cp-rev',revMode);render();$('slots').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('[data-askopen]')){askOpen=true;renderAsk();return}
   if(e.target.id==='mine'){mineOnly=!mineOnly;store.set('cp-mine',mineOnly);render();return}
   if(e.target.id==='png'){savePng();return}
   const a=e.target.closest('[data-add]');if(a){const i=team.indexOf(null);if(i>-1){team[i]=CH.find(c=>c.n===a.dataset.add);$('q').value='';render()}return}

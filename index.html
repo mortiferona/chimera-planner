@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chimera Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clan tool, calm and exact, same family as Raid Build Card
+   IDEA: a puzzle board, nine trial pieces lit by the heroes you slot in
+   PICTURE: the 3 form cards + 5 hero slots are the page itself
+   COLOUR and TYPE: navy night ground, gold frames, green = covered; Cardo titles, Inter text
+   LAYOUT: week bar, puzzle, slots, then suggestions and summary side by side */
+:root{color-scheme:dark;--bg:#0b0f16;--panel:#121826;--panel2:#171f30;--ink:#d9dee8;--mute:#8d97aa;--gold:#d8b45a;--gold2:#8a7135;--red:#b0322b;--green:#3fbf6f;--greenbg:rgba(63,191,111,.14);--warn:#e5a23a;
+--r0:#9aa3ad;--r1:#4fae5b;--r2:#3f8fe0;--r3:#a45ad8;--r4:#e0a530;--r5:#e0473f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -200px,#1a2338,transparent),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(3vw,14px) 40px}
+h1,h2{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;line-height:1.1}
+h1{font-size:clamp(26px,4vw,38px);color:#f1e3b8}
+h2{font-size:20px;color:#f1e3b8;margin-bottom:10px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.badge{font-family:Cardo,serif;font-size:22px;color:#f6e7c0;padding:6px 16px;border:2px solid var(--red);border-radius:8px;background:linear-gradient(#3a1513,#1d0b0a);box-shadow:0 0 0 1px #000,0 0 18px rgba(176,50,43,.45)}
+.tag{color:var(--mute);margin:6px 0 18px}
+.panel{background:var(--panel);border:1px solid #232c40;border-radius:12px;padding:16px}
+.gold{border:1px solid var(--gold2);box-shadow:inset 0 0 0 1px rgba(216,180,90,.12)}
+.weeks{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.wk{padding:9px 16px;border-radius:999px;border:1px solid #2a3348;color:var(--mute);font-weight:600;font-size:14px}
+.wk.on{border-color:var(--gold);color:#1b1407;background:linear-gradient(#f0d58a,#c9a24a)}
+.wk.on::before{content:"● "}
+.wmeta{margin-left:auto;color:var(--mute);font-size:13px;text-align:right}
+.wmeta b{color:var(--gold)}
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.form h3{margin:0 0 8px;font:700 13px Inter;color:var(--gold);letter-spacing:.02em}
+.tr{background:var(--panel2);border:1px solid #263049;border-radius:10px;padding:9px 10px;margin-bottom:8px;position:relative}
+.tr.done{border-color:var(--green);background:linear-gradient(var(--greenbg),var(--greenbg)),var(--panel2)}
+.tr .hd{display:flex;gap:8px;align-items:baseline;font-size:12px;color:var(--mute)}
+.num{font-weight:700;color:#f1e3b8;font-size:14px}
+.tr.done .num::after{content:" ✔";color:var(--green)}
+.lvl{margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid #3a4560;color:#b9c2d3;white-space:nowrap}
+.chip.ok{border-color:var(--green);color:#c9f3d8;background:var(--greenbg)}
+.chip.na{border-style:dashed;color:var(--mute)}
+.warn{color:var(--warn);font-size:12px;margin-top:5px}
+.step{color:var(--mute);font-size:12px;text-align:center;margin:-2px 0 6px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.slot{min-height:96px;border:1px dashed var(--gold2);border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center;position:relative}
+.slot.full{border-style:solid;border-left:4px solid var(--rc,var(--gold))}
+.slot .plus{font-size:26px;color:var(--gold);line-height:1}
+.slot .nm{font-weight:700;font-size:14px}
+.slot .rr{font-size:11px;color:var(--rc)}
+.slot .cv{font-size:11px;color:var(--green)}
+.x{position:absolute;top:4px;right:6px;background:none;border:0;color:var(--mute);font-size:16px;cursor:pointer;min-width:28px;min-height:28px}
+.x:hover{color:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+input[type=search]{flex:1 1 200px;font:16px Inter;padding:10px 12px;border-radius:9px;border:1px solid #2c3650;background:#0e1420;color:var(--ink)}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.rf{font:600 12px Inter;padding:8px 10px;border-radius:999px;border:1px solid #2c3650;background:none;color:var(--mute);cursor:pointer;min-height:36px}
+.rf.on{color:#0b0f16;background:var(--rc);border-color:var(--rc)}
+.list{max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid #232c40;cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.row:hover{border-color:var(--gold2)}
+.row:disabled{opacity:.45;cursor:not-allowed}
+.sc{font:700 13px Inter;color:#0b0f16;background:var(--gold);border-radius:8px;min-width:30px;text-align:center;padding:3px 0}
+.sc.z{background:#2a3348;color:var(--mute)}
+.row .nm{font-weight:700}
+.row .rr{font-size:11px;color:var(--rc);margin-left:6px}
+.row .chips{margin-top:3px}
+.sum .big{font:700 40px Cardo,serif;color:#f1e3b8;line-height:1}
+.sum ul{margin:8px 0 0;padding-left:18px;color:#c4ccda}
+.alert{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--warn);color:#f6d9a6;background:rgba(229,162,58,.1);font-size:13px}
+.btn{font:700 14px Inter;padding:11px 16px;border-radius:10px;border:1px solid var(--gold);background:linear-gradient(#f0d58a,#c9a24a);color:#1b1407;cursor:pointer;min-height:44px}
+.btn.ghost{background:none;color:var(--gold)}
+details{margin-top:18px}
+summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
+.opt .forms{opacity:.85}
+.foot{margin-top:26px;color:var(--mute);font-size:12px;text-align:center}
+.foot a{color:var(--gold)}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.forms{grid-template-columns:minmax(0,1fr)}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.wmeta{margin-left:0;text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="badge">◆ Fragility ◆</span><h1>Chimera Planner</h1></div>
+  <p style="margin:0 0 10px;padding:6px 12px;border:1px dashed #e5a23a;border-radius:8px;color:#f6d9a6;font-size:13px;display:inline-block">Work in progress: preview build with sample data</p>
+  <p class="tag">Build one UNM team that clears this week's 9 mythical trials. Everything runs in your browser.</p>
+
+  <div class="weeks" id="weeks"></div>
+
+  <section class="panel gold">
+    <h2>1. This week's puzzle</h2>
+    <div class="forms" id="puzzle"></div>
+  </section>
+
+  <h2 style="margin-top:20px">2. Your team</h2>
+  <div class="slots" id="slots"></div>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>3. Suggested heroes</h2>
+      <div class="ctrl">
+        <input type="search" id="q" placeholder="Search champion…" aria-label="Search champion">
+      </div>
+      <div class="ctrl" id="rar"></div>
+      <div class="list" id="list"></div>
+    </section>
+    <section class="panel sum" id="sum"></section>
+  </div>
+
+  <details class="opt">
+    <summary>Other trials this week (optional extras)</summary>
+    <div class="forms" id="optional" style="margin-top:10px"></div>
+  </details>
+
+  <p class="foot">Preview with sample data (about 90 champions). Effect data reference: <a href="https://hellhades.com/raid/debuffs/">HellHades</a> · Trials: <a href="https://rsl-x.gg/tools/chimera/">RSL-X</a></p>
+</div>
+
+<script type="text/plain" id="db">
+Lydia the Deathsiren|4|0>2JKAGL
+Ramantu Drakesblood|4|0>O2EID~AG@
+Jingwon|4|0>CRD~6L
+Deliana|4|0TN~L
+Hierophant Lazarius|5|06P<Q@LH
+Night Queen Krixia|5|0T6V
+The Calamitus|5|02ESA<@F
+Packmaster Shy'ek|4|02~SW@X
+Pheidi Tealcrest|4|0EVGH
+Androc the Glorious|5|02~TA5=VL
+Polara Fireheart|5|013U6=L
+Anaxia the Reborn|5|0:2NB7Q@
+Holguk of the Hallowsights|4|0RYSZ@
+Cleopterix|4|>JSA~PQ;H
+Xalgaze Fangwall|4|>~TI~NP=W
+Starsage Galathir|5|>TD6PH
+Bystophus|4|>2I~
+Komidus Darksmile|5|>MDA@
+Arachoa Moonspinner|5|>2IH
+Embrys the Anomaly|5|1:IZ
+Joan the Luminant|5|1?7<VF
+The Primogenitor|5|1TE5=V
+Gaspard the Accused|4|1:~BA~=@
+Wurlim Frostking|4|C:3~Q=LH
+Bambus Fourleaf|4|C:E4P<@
+Yoshi the Drunkard|4|CTIUD~P<
+Thorn Golem|3|CJN~7=V
+Heinrik Demondoom|5|:2EID[PVGW
+Krisk the Ageless|4|:2E~B[5=G@
+Sydax King-killer|4|:2E[=G
+Michelangelo|4|:2ND<@X
+Blood Marchioness Mina|5|:I8ND
+Giath the Truthshield|4|RY[=VWL
+Gizmak the Terrible|5|2EU[Q;GXF
+Aphidus the Hivelord|5|2UBDA5P<=LH
+Teela Goremane|4|SUN5
+Mother Cybele|4|E~?5=GZ
+Duchess Lilitu|4|65<@H]
+Siphi the Lost Bride|4|46<;=G
+Lady Mikage|5|4DAP<Q@
+Rhazin Scarhide|4|2EA
+Venus|4|2U9~A
+Ninja|4|2~3UH
+Kassandra|4|2UD<G
+Elva Autumnborn|4|65<=GH
+Mathias Blackflail|4|VWX
+Bad-el-Kazar|4|95
+Kalvalax|4|95
+Pythion|4|6L
+Warlord|4|6@
+Valkyrie|4|7@
+Shamrock|4|E5~;~=GZ
+Teodor the Savant|4|E~9KAG
+Ma'Shalled|4|I8N5QG
+Fyna, Blade of Aravia|4|?67<Q;
+Visix the Unbowed|4|EB[@
+Tramaria|4|E~J~D6
+Vergis|3|[5=GW@
+Seeker|3|B~<=
+Tayrel|3|:~24D
+Coldheart|2|C~8~9
+Gorgorab|3|<
+Fahrakin the Fat|3|2~U9Q;
+Akoth the Seared|3|Y~J~U~@
+Scyl of the Drakes|4|E~D~[G
+Broodlord|3|E~B~D~[6@
+Toragi the Frog|3|:~9~B~[W@
+Achak the Wendarin|3|3~U~6L
+Wythir the Crowned|4|N~5=
+Trunda Giltmallet|4|UD~
+Underpriest Brogni|4|U~6<@
+Alure|3|2~4
+Hexia|3|2~<G
+Sir Nicholas|4|357@LXF
+Tatura Rimehide|4|C3~6=@H
+Uugo|3|0~2N~?G
+Grunch Killjoy|3|0~M~5
+Basher|3|0A~
+Sun Wukong|4|0D~
+Lady Kimi|4|0CEPG
+Rian the Conjurer|3|0~A6
+Alaz the Sunbearer|5|IUB?7=VL
+Kurosa the Covetous|5|IA<;@XF
+Mithrala Lifebane|4|S\~9<=@L
+Black Knight|4|B~5=F
+Gharol Bloodmaul|5|B[7<Q;@F
+Freyja Fateweaver|4|B~6=@
+Arbais the Stonethorn|5|>~EUN\~5P<ZX
+Pelops the Victor|4|:U\~D<X
+</script>
+
+<script>
+{
+const EFF=["debuff:Block Buffs","debuff:Block Revive","debuff:Decrease DEF","debuff:Freeze","debuff:Sleep","buff:Continuous Heal","buff:Block Debuffs","buff:Counterattack","debuff:Heal Reduction","debuff:Poison","debuff:Decrease ATK","buff:Increase C. RATE","buff:Increase ATK","buff:Increase DEF","debuff:Block Active Skills","buff:Block Damage","buff:Shield","debuff:Weaken","debuff:Provoke","debuff:Decrease ACC","debuff:Stun","debuff:Decrease SPD","buff:Unkillable","buff:Increase SPD","buff:Perfect Veil","debuff:Fear","debuff:True Fear","debuff:Poison Sensitivity","buff:Strengthen","debuff:Bomb","debuff:Leech","debuff:Block Passive Skills","buff:Increase ACC","buff:Increase C. DMG","debuff:Decrease C. DMG","debuff:Hex","debuff:Decrease RES","debuff:HP Burn","buff:Increase RES","buff:Reflect Damage","buff:Taunt","debuff:Decrease C. RATE","buff:Revive on Death","buff:Ally Protection","debuff:Petrification","buff:Veil"];
+const RAR=["Common","Uncommon","Rare","Epic","Legendary","Mythical"];
+const ALIAS={"mechanic:Counterattack":"buff:Counterattack"};
+const CH=document.getElementById('db').textContent.trim().split('\n').map(l=>{const [n,r,c]=l.split('|');const e=new Set();for(const ch of c.replace(/~/g,''))e.add(EFF[ch.charCodeAt(0)-48]);return{n,r:+r,e}});
+const KNOWN=new Set(EFF);
+const lbl=s=>s.split(':')[1];
+const T=(id,d,text,needs,check)=>({id,d,text,needs,check});
+const A=(...x)=>({all:x}),O=(...x)=>({any:x}),C=(count,min)=>({count,min});
+const TR={
+left:{Ram:[T(1,'Easy','Damage while the Chimera is under Fear or True Fear (skills only).',[O('debuff:Fear','debuff:True Fear')]),T(2,'Normal','Damage on all 5 turns with MAX HP skills, Poison, HP Burn or Smite.',[O('mechanic:MAX HP damage','debuff:Poison','debuff:HP Burn','debuff:Smite')],'must hit on all 5 turns'),T(3,'Hard','Fully deplete the Duel bar within 5 turns.',[],'pure damage check')],
+ Lion:[T(4,'Easy','Single skill hit while boss has 6+ debuffs and your team has Increase DEF.',[A('buff:Increase DEF'),C('unique debuffs',6)]),T(5,'Normal','Absorb damage with Shield.',[A('buff:Shield')]),T(6,'Hard','Block damage with Block Damage or Unkillable.',[O('buff:Block Damage','buff:Unkillable')])],
+ Viper:[T(7,'Easy','Damage while the Chimera is under Block Active Skills (skills only).',[A('debuff:Block Active Skills')]),T(8,'Normal','Damage within 2 turns under Block Buffs + HP Burn, boss with no buffs.',[A('debuff:Block Buffs','debuff:HP Burn')],'boss must have no active buffs'),T(9,'Hard','Damage while the Chimera has 10 debuffs, without Block Active Skills.',[C('debuffs',10)],'after #7, once Block Active Skills expired')]},
+middle:{Ram:[T(1,'Easy','Place 7 unique debuffs within 5 turns while your team has Increase ACC.',[A('buff:Increase ACC'),C('unique debuffs',7)]),T(2,'Normal','Damage under Weaken while your team has Inc C. RATE or Inc C. DMG.',[A('debuff:Weaken'),O('buff:Increase C. RATE','buff:Increase C. DMG')]),T(3,'Hard','Single skill hit under Weaken + Decrease DEF.',[A('debuff:Weaken','debuff:Decrease DEF')])],
+ Lion:[T(4,'Easy','Damage within 3 turns while your team has 5 unique buffs.',[C('unique buffs',5)]),T(5,'Normal','Damage under Decrease SPD + Decrease DEF (skills only).',[A('debuff:Decrease SPD','debuff:Decrease DEF')]),T(6,'Hard','Damage with counterattacks and Ally Attack skills.',[O('mechanic:Counterattack','mechanic:Ally Attack')])],
+ Viper:[T(7,'Easy','Poison damage while the Chimera has Poison Sensitivity.',[A('debuff:Poison','debuff:Poison Sensitivity')]),T(8,'Normal','Keep all your champions alive for 3 Chimera turns.',[],'survival check'),T(9,'Hard','Successfully revive an ally.',[A('mechanic:Revive')],'after #8: someone falls, then revive')]},
+right:{Ram:[T(1,'Easy','Damage within 3 turns under Decrease DEF while your team has Perfect Veil.',[A('debuff:Decrease DEF','buff:Perfect Veil')]),T(2,'Normal','Place 6 unique debuffs and 6 unique buffs within 2 turns.',[C('unique debuffs',6),C('unique buffs',6)],'all within 2 boss turns'),T(3,'Hard','Block 7 Stuns with Block Debuffs, Intercept or Stone Skin within 5 turns.',[O('buff:Block Debuffs','buff:Intercept','buff:Stone Skin')],'needs uptime: 7 blocks')],
+ Lion:[T(4,'Easy','Damage while the Chimera is under Leech.',[A('debuff:Leech')]),T(5,'Normal','Place 10 debuffs within 2 turns, one must be Decrease RES.',[A('debuff:Decrease RES'),C('debuffs',10)],'10 debuffs within 2 boss turns'),T(6,'Hard','Damage with Reflect Damage, Pain Link or passive reflect.',[O('buff:Reflect Damage','debuff:Pain Link','mechanic:Passive Reflect')])],
+ Viper:[T(7,'Easy','Damage within 3 turns under Decrease ATK while your team has Increase SPD.',[A('debuff:Decrease ATK','buff:Increase SPD')]),T(8,'Normal','Single skill hit while your team has Increase ATK + Block Debuffs.',[A('buff:Increase ATK','buff:Block Debuffs')]),T(9,'Hard','Resist 20 debuffs under Decrease ACC while your team has Increase RES.',[A('debuff:Decrease ACC','buff:Increase RES')],'needs RES to resist 20')]}};
+
+/* calendar: weekly reset Thu 11:00 UTC; week starting 2026-12-03 = right, then middle, left */
+const ANCHOR=Date.UTC(2026,11,3,11),WEEK=6048e5,CYCLE=['right','middle','left'];
+const now=Date.now(),k=Math.floor((now-ANCHOR)/WEEK),CUR=CYCLE[((k%3)+3)%3],NEXT=ANCHOR+(k+1)*WEEK;
+
+const team=[null,null,null,null,null];
+const rarOn=new Set([2,3,4,5]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const effOf=list=>{const s=new Set();for(const c of list)if(c)for(const e of c.e)s.add(e);return s};
+const has=(s,x)=>s.has(ALIAS[x]||x);
+const avail=x=>KNOWN.has(ALIAS[x]||x);
+const cnt=(s,kind)=>[...s].filter(e=>e.startsWith(kind.includes('buffs')&&!kind.includes('debuffs')?'buff:':'debuff:')).length;
+const target=n=>n.count==='debuffs'?Math.ceil(n.min/2):n.min; /* 10 debuffs ≈ 5 debuff types applied twice */
+function chipState(n,s){
+  if(n.all) return n.all.map(x=>({t:lbl(x),ok:has(s,x),na:!avail(x)}));
+  if(n.any) return [{t:n.any.map(lbl).join(' / '),ok:n.any.some(x=>has(s,x)),na:!n.any.some(avail)}];
+  const have=cnt(s,n.count),need=target(n);
+  return [{t:`${n.min} ${n.count} (${Math.min(have,need)}/${need}${n.count==='debuffs'?' types':''})`,ok:have>=need,na:false}];
+}
+const trialChips=(t,s)=>t.needs.flatMap(n=>chipState(n,s));
+const trialDone=(t,s)=>t.needs.length>0&&trialChips(t,s).every(c=>c.ok);
+const allTrials=w=>Object.values(TR[w]).flat();
+function gain(c,s,trials){
+  const s2=new Set(s);for(const e of c.e)s2.add(e);let g=0;
+  for(const t of trials)for(const n of t.needs){
+    if(n.all)g+=n.all.filter(x=>!has(s,x)&&has(s2,x)).length;
+    else if(n.any)g+=(!n.any.some(x=>has(s,x))&&n.any.some(x=>has(s2,x)))?1:0;
+    else{const need=target(n);g+=Math.max(0,Math.min(cnt(s2,n.count),need)-Math.min(cnt(s,n.count),need))>0?1:0}}
+  return g;
+}
+
+function renderWeeks(){
+  const left=NEXT-Date.now(),d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5);
+  $('weeks').innerHTML=['left','middle','right'].map(w=>`<span class="wk${w===CUR?' on':''}">${w.toUpperCase()} WEEK</span>`).join('')+
+  `<span class="wmeta">UNM · <b>25 mythical materials</b><br>Next week in ${d}d ${h}h</span>`;
+}
+function trialHTML(t,s,step){
+  const ch=trialChips(t,s),done=trialDone(t,s);
+  return `<div class="tr${done?' done':''}"><div class="hd"><span class="num">[${t.id}]</span><span>${esc(t.text)}</span></div>
+  <div class="chips">${ch.length?ch.map(c=>`<span class="chip${c.ok?' ok':''}${c.na&&!c.ok?' na':''}" title="${c.na?'Not in the database yet':''}">${esc(c.t)}</span>`).join(''):'<span class="chip na">no skill requirement</span>'}</div>
+  ${t.check?`<div class="warn">⚠ ${esc(t.check)}</div>`:''}</div>${step?'<div class="step">then ↓</div>':''}`;
+}
+function renderPuzzle(id,weeks,s){
+  $(id).innerHTML=weeks.flatMap(w=>Object.entries(TR[w]).map(([f,ts])=>`<div class="form"><h3>${f.toUpperCase()} FORM${weeks.length>1?' · '+w:''}</h3>${ts.map((t,i)=>trialHTML(t,s,i<2)).join('')}</div>`)).join('');
+}
+function renderSlots(s,trials){
+  $('slots').innerHTML=team.map((c,i)=>{
+    if(!c)return `<button class="slot" data-i="${i}" aria-label="Add hero to slot ${i+1}"><span class="plus">+</span><span style="font-size:12px;color:var(--mute)">HERO ${i+1}</span></button>`;
+    const others=new Set();team.forEach((o,j)=>{if(o&&j!==i)for(const e of o.e)others.add(e)});
+    const helps=trials.filter(t=>gain(c,others,[t])>0).map(t=>`[${t.id}]`).join('');
+    return `<div class="slot full" style="--rc:var(--r${c.r})"><button class="x" data-rm="${i}" aria-label="Remove ${esc(c.n)}">×</button><span class="nm">${esc(c.n)}</span><span class="rr">${RAR[c.r]}</span><span class="cv">${helps||'—'}</span></div>`;
+  }).join('');
+}
+function renderList(s,trials,opt){
+  const q=$('q').value.trim().toLowerCase(),full=team.every(Boolean),inTeam=new Set(team.filter(Boolean).map(c=>c.n));
+  const rows=CH.filter(c=>!inTeam.has(c.n)&&rarOn.has(c.r)&&(!q||c.n.toLowerCase().includes(q)))
+    .map(c=>({c,g:gain(c,s,trials),o:gain(c,s,opt)}))
+    .filter(x=>q||x.g>0||!trials.every(t=>t.needs.length===0))
+    .sort((a,b)=>b.g-a.g||b.o-a.o||a.c.n.localeCompare(b.c.n)).slice(0,60);
+  const rel=new Set(trials.flatMap(t=>t.needs.flatMap(n=>n.all||n.any||[])).map(x=>ALIAS[x]||x));
+  $('list').innerHTML=rows.length?rows.map(({c,g})=>{
+    const chips=[...c.e].filter(e=>rel.has(e)).map(e=>`<span class="chip${!s.has(e)?' ok':''}">${esc(lbl(e))}</span>`).join('');
+    return `<button class="row" data-add="${esc(c.n)}" ${full?'disabled':''} style="--rc:var(--r${c.r})"><span class="sc${g?'':' z'}">+${g}</span><span><span class="nm">${esc(c.n)}</span><span class="rr">${RAR[c.r]}</span><div class="chips">${chips||'<span class="chip na">only counts toward unique buffs/debuffs</span>'}</div></span><span></span></button>`}).join('')
+    :'<p style="color:var(--mute)">No champion matches.</p>';
+}
+function deadEnd(s,trials){
+  const empty=team.filter(c=>!c).length;let cur=new Set(s);const pool=CH.filter(c=>!team.includes(c));
+  for(let i=0;i<empty;i++){let best=null,bg=0;for(const c of pool){const g=gain(c,cur,trials);if(g>bg){bg=g;best=c}}if(!best)break;for(const e of best.e)cur.add(e);pool.splice(pool.indexOf(best),1)}
+  return trials.filter(t=>t.needs.length&&!trialDone(t,cur)&&!trialChips(t,cur).some(c=>c.na&&!c.ok));
+}
+function renderSum(s,trials){
+  const skill=trials.filter(t=>t.needs.length),done=skill.filter(t=>trialDone(t,s));
+  const missing=[...new Set(skill.flatMap(t=>trialChips(t,s).filter(c=>!c.ok).map(c=>c.t)))];
+  const stuck=team.some(c=>!c)?deadEnd(s,trials):skill.filter(t=>!trialDone(t,s));
+  const n=team.filter(Boolean).length;
+  $('sum').innerHTML=`<h2>4. Coverage</h2><div class="big">${done.length}/${skill.length}</div><div style="color:var(--mute)">trials covered by skills · ${n}/5 heroes</div>
+  ${missing.length?`<div style="margin-top:12px;font-weight:600">Still missing</div><ul>${missing.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'<p style="color:var(--green);font-weight:600">All 9 trials covered. Check the ⚠ notes in battle.</p>'}
+  ${n&&stuck.length?`<div class="alert">⚠ ${team.some(c=>!c)?'With the slots left, no combination in the database closes':'This team does not close'} trial ${stuck.map(t=>'['+t.id+']').join(' ')}. Swap a hero that adds little.</div>`:''}
+  <div class="ctrl" style="margin-top:14px"><button class="btn" id="copy">Copy team</button><button class="btn ghost" id="reset">Clear</button></div>
+  <div id="msg" style="font-size:12px;color:var(--mute)"></div>`;
+}
+function render(){
+  const s=effOf(team),trials=allTrials(CUR),opt=CYCLE.filter(w=>w!==CUR).flatMap(allTrials);
+  renderWeeks();renderPuzzle('puzzle',[CUR],s);renderSlots(s,trials);renderList(s,trials,opt);renderSum(s,trials);
+  renderPuzzle('optional',CYCLE.filter(w=>w!==CUR),s);
+}
+$('rar').innerHTML=[2,3,4,5].map(r=>`<button class="rf on" data-r="${r}" style="--rc:var(--r${r})">${RAR[r]}</button>`).join('');
+$('rar').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=+b.dataset.r;rarOn.has(r)?rarOn.delete(r):rarOn.add(r);b.classList.toggle('on');render()});
+$('q').addEventListener('input',render);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){const i=team.indexOf(null);if(i>-1){team[i]=CH.find(c=>c.n===a.dataset.add);$('q').value='';render()}return}
+  const r=e.target.closest('[data-rm]');if(r){team[+r.dataset.rm]=null;render();return}
+  if(e.target.closest('.slot:not(.full)')){$('q').focus();return}
+  if(e.target.id==='reset'){team.fill(null);render();return}
+  if(e.target.id==='copy'){const t=`Chimera ${CUR} week team: `+team.filter(Boolean).map(c=>c.n).join(', ');navigator.clipboard.writeText(t).then(()=>$('msg').textContent='Copied.',()=>$('msg').textContent=t)}
+});
+render();
+}
+</script>
+</body>
+</html>

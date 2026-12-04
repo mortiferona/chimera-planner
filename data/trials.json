@@ -1,0 +1,386 @@
+{
+ "_note": "Chimera UNM trials. Same 27 trials in all 9 RSL-X rotations (only rewards shift). Week = which group holds the mythical materials: left=Group1, middle=Group2, right=Group3. Ingredient types: debuff/buff/mechanic = one champion can provide; count = team total; check = depends on speed/stats/turns, tool can only suggest. Calendar: 3-week cycle right->middle->left, anchor week starting 2026-12-04 (Thu/Fri UTC reset) = right. Trials within a form are linear (1->2->3) and progress is not cumulative across the battle. 'count' = sum of unique effects across the team.",
+ "ram": {
+  "left": [
+   {
+    "id": "ram-l-e",
+    "diff": "easy",
+    "text": "Damage the Chimera while it is under a [Fear] or [True Fear] debuff. Only counts damage from skills.",
+    "needs": [
+     {
+      "any": [
+       "debuff:Fear",
+       "debuff:True Fear"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ram-l-n",
+    "diff": "normal",
+    "text": "Damage the Chimera on all 5 of its turns in this Form using skills that scale based on enemy MAX HP, as well as [Poison], [HP Burn], and [Smite] debuffs.",
+    "needs": [
+     {
+      "any": [
+       "mechanic:MAX HP damage",
+       "debuff:Poison",
+       "debuff:HP Burn",
+       "debuff:Smite"
+      ]
+     }
+    ],
+    "check": "must hit on all 5 turns"
+   },
+   {
+    "id": "ram-l-h",
+    "diff": "hard",
+    "text": "Fully deplete the Chimera's Duel bar within 5 turns.",
+    "needs": [],
+    "check": "pure damage: Duel bar = 1% of boss max HP in 5 turns"
+   }
+  ],
+  "middle": [
+   {
+    "id": "ram-m-e",
+    "diff": "easy",
+    "text": "Place 7 unique debuffs on the Chimera within 5 of its turns while your Champions are under [Increase ACC] buffs.",
+    "needs": [
+     {
+      "all": [
+       "buff:Increase ACC"
+      ]
+     },
+     {
+      "count": "unique debuffs",
+      "min": 7
+     }
+    ]
+   },
+   {
+    "id": "ram-m-n",
+    "diff": "normal",
+    "text": "Damage the Chimera while it is under a [Weaken] debuff and your Champions are under [Increase C. RATE] or [Increase C. DMG] buffs. Only counts damage from skills.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Weaken"
+      ]
+     },
+     {
+      "any": [
+       "buff:Increase C. RATE",
+       "buff:Increase C. DMG"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ram-m-h",
+    "diff": "hard",
+    "text": "Damage the Chimera with a single skill while it is under [Weaken] and [Decrease DEF] debuffs. Will not count damage from counterattacks and skills that scale based on enemy MAX HP.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Weaken",
+       "debuff:Decrease DEF"
+      ]
+     }
+    ]
+   }
+  ],
+  "right": [
+   {
+    "id": "ram-r-e",
+    "diff": "easy",
+    "text": "Damage the Chimera within 3 of its turns while it is under a [Decrease DEF] debuff and your Champions are under [Perfect Veil] buffs.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Decrease DEF",
+       "buff:Perfect Veil"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ram-r-n",
+    "diff": "normal",
+    "text": "Place 6 unique debuffs on the Chimera and 6 unique buffs on your Champions within 2 of the Chimera's turns.",
+    "needs": [
+     {
+      "count": "unique debuffs",
+      "min": 6
+     },
+     {
+      "count": "unique buffs",
+      "min": 6
+     }
+    ],
+    "check": "within 2 boss turns"
+   },
+   {
+    "id": "ram-r-h",
+    "diff": "hard",
+    "text": "Block 7 [Stun] debuffs using [Block Debuffs], [Intercept], or [Stone Skin] buffs within 5 of the Chimera's turns.",
+    "needs": [
+     {
+      "any": [
+       "buff:Block Debuffs",
+       "buff:Intercept",
+       "buff:Stone Skin"
+      ]
+     }
+    ],
+    "check": "uptime: 7 blocks in 5 turns"
+   }
+  ]
+ },
+ "lion": {
+  "left": [
+   {
+    "id": "lion-l-e",
+    "diff": "easy",
+    "text": "Damage the Chimera with a single skill while it is under 6 or more debuffs and your Champions are under [Increase DEF] buffs. Will not count damage from counterattacks.",
+    "needs": [
+     {
+      "all": [
+       "buff:Increase DEF"
+      ]
+     },
+     {
+      "count": "unique debuffs",
+      "min": 6
+     }
+    ]
+   },
+   {
+    "id": "lion-l-n",
+    "diff": "normal",
+    "text": "Absorb damage using [Shield] buffs. Will not count surplus damage.",
+    "needs": [
+     {
+      "all": [
+       "buff:Shield"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lion-l-h",
+    "diff": "hard",
+    "text": "Block damage using [Block Damage] or [Unkillable] buffs.",
+    "needs": [
+     {
+      "any": [
+       "buff:Block Damage",
+       "buff:Unkillable"
+      ]
+     }
+    ]
+   }
+  ],
+  "middle": [
+   {
+    "id": "lion-m-e",
+    "diff": "easy",
+    "text": "Damage the Chimera within 3 of its turns while your Champions are under 5 unique buffs. Will not count damage from skills that scale based on enemy MAX HP.",
+    "needs": [
+     {
+      "count": "unique buffs",
+      "min": 5
+     }
+    ]
+   },
+   {
+    "id": "lion-m-n",
+    "diff": "normal",
+    "text": "Damage the Chimera while it is under [Decrease SPD] and [Decrease DEF] debuffs. Only counts damage from skills.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Decrease SPD",
+       "debuff:Decrease DEF"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lion-m-h",
+    "diff": "hard",
+    "text": "Damage the Chimera with counterattacks and Ally Attack skills.",
+    "needs": [
+     {
+      "any": [
+       "mechanic:Counterattack",
+       "mechanic:Ally Attack"
+      ]
+     }
+    ]
+   }
+  ],
+  "right": [
+   {
+    "id": "lion-r-e",
+    "diff": "easy",
+    "text": "Damage the Chimera while it is under a [Leech] debuff.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Leech"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lion-r-n",
+    "diff": "normal",
+    "text": "Place 10 debuffs on the Chimera within 2 of its turns. One of the debuffs must be a [Decrease RES] debuff.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Decrease RES"
+      ]
+     },
+     {
+      "count": "debuffs",
+      "min": 10
+     }
+    ],
+    "check": "10 debuffs (not necessarily unique) within 2 boss turns"
+   },
+   {
+    "id": "lion-r-h",
+    "diff": "hard",
+    "text": "Damage the Chimera using [Reflect Damage] buffs, [Pain Link] debuffs, or passive Reflect Damage effects.",
+    "needs": [
+     {
+      "any": [
+       "buff:Reflect Damage",
+       "debuff:Pain Link",
+       "mechanic:Passive Reflect"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "viper": {
+  "left": [
+   {
+    "id": "viper-l-e",
+    "diff": "easy",
+    "text": "Damage the Chimera while it is under a [Block Active Skills] debuff. Only counts damage from skills.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Block Active Skills"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "viper-l-n",
+    "diff": "normal",
+    "text": "Damage the Chimera within 2 of its turns while it is under [Block Buffs] and [HP Burn] debuffs and has no active buffs.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Block Buffs",
+       "debuff:HP Burn"
+      ]
+     }
+    ],
+    "check": "boss must have no buffs (buff removal helps)"
+   },
+   {
+    "id": "viper-l-h",
+    "diff": "hard",
+    "text": "Damage the Chimera while it is under 10 debuffs. It must not be under a [Block Active Skills] debuff.",
+    "needs": [
+     {
+      "count": "debuffs",
+      "min": 10
+     }
+    ],
+    "check": "Block Active Skills (trial 1) must have expired before this one counts"
+   }
+  ],
+  "middle": [
+   {
+    "id": "viper-m-e",
+    "diff": "easy",
+    "text": "Damage the Chimera with [Poison] debuffs while it is also under a [Poison Sensitivity] debuff.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Poison",
+       "debuff:Poison Sensitivity"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "viper-m-n",
+    "diff": "normal",
+    "text": "Keep all your Champions alive for 3 Chimera turns.",
+    "needs": [],
+    "check": "survival; Viper punishes deaths"
+   },
+   {
+    "id": "viper-m-h",
+    "diff": "hard",
+    "text": "Successfully revive 1 ally, or all allies when reviving multiple Champions.",
+    "needs": [
+     {
+      "all": [
+       "mechanic:Revive"
+      ]
+     }
+    ],
+    "check": "an ally must die and be revived after trial 2 (all alive 3 turns) is done"
+   }
+  ],
+  "right": [
+   {
+    "id": "viper-r-e",
+    "diff": "easy",
+    "text": "Damage the Chimera within 3 of its turns while it is under a [Decrease ATK] debuff, and your Champions are under [Increase SPD] buffs.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Decrease ATK",
+       "buff:Increase SPD"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "viper-r-n",
+    "diff": "normal",
+    "text": "Damage the Chimera with a single skill while your Champions are under [Increase ATK] and [Block Debuffs] buffs. Will not count damage from counterattacks.",
+    "needs": [
+     {
+      "all": [
+       "buff:Increase ATK",
+       "buff:Block Debuffs"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "viper-r-h",
+    "diff": "hard",
+    "text": "Resist 20 debuffs while the Chimera is under a [Decrease ACC] debuff and your Champions are under [Increase RES] buffs.",
+    "needs": [
+     {
+      "all": [
+       "debuff:Decrease ACC",
+       "buff:Increase RES"
+      ]
+     }
+    ],
+    "check": "needs RES stats to resist 20"
+   }
+  ]
+ }
+}

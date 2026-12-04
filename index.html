@@ -118,6 +118,10 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
 @media(max-width:640px){.forms{grid-template-columns:minmax(0,1fr)}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.wmeta{margin-left:0;text-align:left}}
 .gear{margin:12px 0 4px;padding:10px 12px;border-radius:10px;border:1px solid #e5a23a;background:rgba(229,162,58,.08);color:#f6d9a6;font-size:13px;line-height:1.45}
 .gear b{color:#ffcf7a}
+.stats{margin-top:14px}.stats .sm{color:var(--ink);font-size:14px;line-height:1.5}.stats ul{padding-left:18px;margin:10px 0 4px}
+.st{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.st th{color:var(--gold);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid #2c3650}.st td{padding:8px;border-bottom:1px solid #1d2536;vertical-align:top}.st td:first-child{font-weight:700;color:#f0d58a;white-space:nowrap}
+.stats .src{font-size:12px;color:var(--mute);margin:6px 0 0}.stats .src a{color:var(--gold)}
+@media(max-width:640px){.st th:nth-child(4),.st td:nth-child(4){display:none}}
 </style>
 </head>
 <body>
@@ -149,6 +153,22 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
     </section>
     <section class="panel sum" id="sum"></section>
   </div>
+  <section class="panel stats">
+    <h2>5. Stat guide for UNM</h2>
+    <p class="sm">Chimera UNM has <b>305 SPD</b>. Your skills only work if your stats let them land. Rule of thumb: <b>ACC = boss RES + 25</b> to land debuffs, <b>RES = boss ACC + 125</b> to resist its debuffs.</p>
+    <table class="st">
+      <tr><th>Form</th><th>Boss RES / ACC</th><th>Your ACC</th><th>Your RES to resist</th><th>Watch out</th></tr>
+      <tr><td>Ram</td><td>450 / 500</td><td><b>475+</b></td><td>625+</td><td>Duels the hero with the <b>lowest Crit DMG</b> and hits them 50% harder. Make sure that hero can take it, or raise their C.DMG so the duel lands on a sturdier one.</td></tr>
+      <tr><td>Lion</td><td>400 / 425</td><td><b>425+</b></td><td>550+</td><td>Hunter's Gaze goes on the hero with the <b>highest DEF</b> for 3 turns. Let that be your tank, not a squishy damage dealer.</td></tr>
+      <tr><td>Viper</td><td>425 / 450</td><td><b>450+</b></td><td>575+</td><td>Every death puts Necrosis (5% MAX HP per turn) on all survivors. Keep HP high and do not let heroes drop.</td></tr>
+      <tr><td>Ultimate</td><td>400 / 400</td><td><b>425+</b></td><td>525+</td><td>Takes 10% less damage for each of your heroes without buffs (up to 50%). Keep buffs up.</td></tr>
+    </table>
+    <ul class="sm">
+      <li><b>Speed:</b> heroes at <b>305+ SPD</b> act at least once per boss turn. Buffers, debuffers and the reviver should be well above that, so trial windows like "within 2 turns" are reachable.</li>
+      <li><b>Survival:</b> there is no fixed DEF/HP number. If a hero dies in the first boss rotation, add HP/DEF before anything else.</li>
+    </ul>
+    <p class="src">Boss stats: <a href="https://ayumilove.net/raid-shadow-legends-chimera-clan-boss-guide/">Ayumilove</a> · <a href="https://www.bluestacks.com/blog/game-guides/raid-shadow-legends/rsl-chimera-guide-en.html">BlueStacks guide</a></p>
+  </section>
   </div>
 
   <details class="opt">

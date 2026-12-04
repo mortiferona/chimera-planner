@@ -1002,3 +1002,55 @@ Brewguard Jeroboam|4|@
 Morag Bronzelock|3|L
 Khafru the Deathkeeper|3|XF
 Georgid the Breaker|4|F
+Acolyte|2|
+Alice the Wanderer|4|
+Alika|3|
+Arbalester|2|
+Arwydd Quivergrass|3|
+Battle Sister|1|
+Berserker|2|
+Bully|0|
+Chancellor Yasmin|3|
+Chaplain|2|
+Conan The Barbarian|4|
+Crusader|1|
+Dhampir|1|
+Errol|4|
+Flesh-Tearer|3|
+Furystoker|2|
+Goremask|2|
+Head Taker|1|
+Hurler|2|
+Incubus|1|
+Knecht|0|
+Krateion The Inkseer|5|
+Locwain|3|
+Lua|3|
+Madman|2|
+Magekiller|0|
+Miyoko, Flower of Yakai|4|
+Mountain King|4|
+Ogryn Jailer|2|
+Outlander|1|
+Pain Keeper|2|
+Pit Fighter|1|
+Pitiless One|3|
+Purgator|2|
+Ripper|3|
+Ruffstone|2|
+Septimus|4|
+Sergeant|1|
+Sinesha|3|
+Sister Militant|0|
+Skinner|1|
+Skirmisher|2|
+Snorting Thug|3|
+Soulbond Bowyer|2|
+Supreme Elhain|4|
+Thrall|0|
+Throatcutter|1|
+Torturehelm|3|
+Valeria|4|
+Vott Head-Lopper|4|
+Vrask|3|
+Yeoman|0|

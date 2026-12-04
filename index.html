@@ -142,6 +142,8 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
 .topp{margin:4px 0 10px}.tph{font:600 13px Inter;color:#f0d58a;margin-bottom:6px}.tpl{display:flex;flex-wrap:wrap;gap:6px;max-height:124px;overflow:auto;padding-right:4px}
 .tpc{font:600 13px Inter;color:var(--ink);background:#141a26;border:1px solid #c9a24a;border-left:3px solid var(--rc);border-radius:999px;padding:6px 11px;cursor:pointer;min-height:34px}.tpc b{color:#f0d58a;margin-left:2px}.tpc:hover{background:#1f2738}
 .shot #topp{display:none}
+#toast{position:fixed;left:50%;width:max-content;max-width:90vw;text-align:center;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:900;background:linear-gradient(#f0d58a,#c9a24a);color:#1b1407;font:700 15px Inter;padding:12px 20px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);transition:.25s}#toast.on{opacity:1;transform:translateX(-50%)}
+.slot.flash{animation:fl 1.6s ease-out}@keyframes fl{0%,40%{box-shadow:0 0 0 4px #f0d58a}100%{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -1838,12 +1840,13 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-askopen]')){askOpen=true;renderAsk();return}
   if(e.target.id==='mine'){mineOnly=!mineOnly;store.set('cp-mine',mineOnly);render();return}
   if(e.target.id==='png'){savePng();return}
-  const a=e.target.closest('[data-add]');if(a){const i=team.indexOf(null);if(i>-1){team[i]=CH.find(c=>c.n===a.dataset.add);$('q').value='';render()}return}
+  const a=e.target.closest('[data-add]');if(a){const i=team.indexOf(null);if(i>-1){team[i]=CH.find(c=>c.n===a.dataset.add);$('q').value='';render();toast(`✓ ${a.dataset.add} added as Hero ${i+1}`);const sl=$('slots').children[i];if(sl){sl.classList.add('flash');setTimeout(()=>sl.classList.remove('flash'),1600)}}else toast('All 5 slots are full. Remove a hero first.');return}
   const r=e.target.closest('[data-rm]');if(r){team[+r.dataset.rm]=null;render();return}
   if(e.target.closest('.slot:not(.full)')){$('q').focus();return}
   if(e.target.id==='reset'){team.fill(null);render();return}
   if(e.target.id==='copy'){const t=`Chimera ${CUR} week team: `+team.filter(Boolean).map(c=>c.n).join(', ');navigator.clipboard.writeText(t).then(()=>$('msg').textContent='Copied.',()=>$('msg').textContent=t)}
 });
+let tt;function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 function savePng(){
   if(!window.html2canvas){$('msg').textContent='Image export is still loading, try again in a moment.';return}
   document.body.classList.add('shot');

@@ -120,7 +120,7 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
 .stats{margin-top:14px}.stats .sm{color:var(--ink);font-size:14px;line-height:1.5}.stats ul{padding-left:18px;margin:10px 0 4px}
 .st{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.st th{color:var(--gold);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid #2c3650}.st td{padding:8px;border-bottom:1px solid #1d2536;vertical-align:top}.st td:first-child{font-weight:700;color:#f0d58a;white-space:nowrap}
 .stats .src{font-size:12px;color:var(--mute);margin:6px 0 0}.stats .src a{color:var(--gold)}
-@media(max-width:640px){.st th:nth-child(4),.st td:nth-child(4){display:none}}
+.st-wrap{overflow-x:auto}
 .plan{margin-top:14px}.plan .sm{font-size:14px;color:var(--mute);margin:0 0 10px}
 .pin{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:6px 10px;align-items:center;max-width:520px;font-size:14px}
 .pin .h{color:var(--gold);font-size:12px;font-weight:600}
@@ -144,6 +144,7 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
 #toast{position:fixed;left:50%;width:max-content;max-width:90vw;text-align:center;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:900;background:linear-gradient(#f0d58a,#c9a24a);color:#1b1407;font:700 15px Inter;padding:12px 20px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);transition:.25s}#toast.on{opacity:1;transform:translateX(-50%)}
 .slot.flash{animation:fl 1.6s ease-out}@keyframes fl{0%,40%{box-shadow:0 0 0 4px #f0d58a}100%{box-shadow:none}}
 .pick .addl{margin-left:auto;align-self:center;font:700 13px Inter;color:#f0d58a;border:1px solid #c9a24a;border-radius:999px;padding:5px 10px;white-space:nowrap}.pick:hover .addl{background:#c9a24a;color:#1b1407}.pick.off{opacity:.5}.pick.off .addl{color:var(--mute);border-color:#3a4560}
+.boss{margin:-2px 0 10px;padding:8px 10px;border-radius:10px;background:#0f1420;border:1px solid #2c3650;font-size:12px}.boss .bs{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mute)}.boss .bs b{color:var(--ink)}.boss .bn{margin-top:5px;color:#f6d9a6}.boss .bn b{color:#ffcf7a}
 </style>
 </head>
 <body>
@@ -185,13 +186,14 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
   <section class="panel stats">
     <h2>6. Stat guide for UNM</h2>
     <p class="sm">Chimera UNM has <b>305 SPD</b>. Your skills only work if your stats let them land. Rule of thumb: <b>ACC = boss RES + 25</b> to land debuffs, <b>RES = boss ACC + 125</b> to resist its debuffs.</p>
-    <table class="st">
-      <tr><th>Form</th><th>Boss RES / ACC</th><th>Your ACC</th><th>Your RES to resist</th><th>Watch out</th></tr>
-      <tr><td>Ram</td><td>450 / 500</td><td><b>475+</b></td><td>625+</td><td>Duels the hero with the <b>lowest Crit DMG</b> and hits them 50% harder. Make sure that hero can take it, or raise their C.DMG so the duel lands on a sturdier one.</td></tr>
-      <tr><td>Lion</td><td>400 / 425</td><td><b>425+</b></td><td>550+</td><td>Hunter's Gaze goes on the hero with the <b>highest DEF</b> for 3 turns. Let that be your tank, not a squishy damage dealer.</td></tr>
-      <tr><td>Viper</td><td>425 / 450</td><td><b>450+</b></td><td>575+</td><td>Every death puts Necrosis (5% MAX HP per turn) on all survivors. Keep HP high and do not let heroes drop.</td></tr>
-      <tr><td>Ultimate</td><td>400 / 400</td><td><b>425+</b></td><td>525+</td><td>Takes 10% less damage for each of your heroes without buffs (up to 50%). Keep buffs up.</td></tr>
-    </table>
+    <p class="sm"><b>All forms (UNM):</b> Level 300 · HP 1,608,851,565 · SPD 305 · Crit Rate 15% (Lion 45%) · Crit DMG 50%.</p>
+    <div class="st-wrap"><table class="st">
+      <tr><th>Form</th><th>ATK</th><th>DEF</th><th>RES</th><th>ACC</th><th>Your ACC to land debuffs</th><th>Your RES to resist</th><th>Watch out</th></tr>
+      <tr><td>Ram</td><td>14,300</td><td>9,725</td><td>450</td><td>500</td><td><b>475+</b></td><td><b>625+</b></td><td>Duels the hero with the <b>lowest Crit DMG</b> and hits them 50% harder.</td></tr>
+      <tr><td>Lion</td><td>23,835</td><td>5,720</td><td>400</td><td>425</td><td><b>425+</b></td><td><b>550+</b></td><td>Hunter's Gaze on the hero with the <b>highest DEF</b> for 3 turns. Hardest hitter (45% Crit Rate).</td></tr>
+      <tr><td>Viper</td><td>16,685</td><td>6,864</td><td>425</td><td>450</td><td><b>450+</b></td><td><b>575+</b></td><td>Every death puts Necrosis (5% MAX HP per turn) on all survivors.</td></tr>
+      <tr><td>Ultimate</td><td>11,918</td><td>8,009</td><td>400</td><td>400</td><td><b>425+</b></td><td><b>525+</b></td><td>Takes 10% less damage per hero without buffs (up to 50%).</td></tr>
+    </table></div>
     <ul class="sm">
       <li><b>Speed:</b> heroes at <b>305+ SPD</b> act at least once per boss turn. Buffers, debuffers and the reviver should be well above that, so trial windows like "within 2 turns" are reachable.</li>
       <li><b>Survival:</b> there is no fixed DEF/HP number. If a hero dies in the first boss rotation, add HP/DEF before anything else.</li>
@@ -2400,8 +2402,10 @@ function trialHTML(t,s,step){
   <div class="chips">${ch.length?ch.map(c=>`<span class="chip${c.ok?' ok':''}${c.na&&!c.ok?' na':''}" title="${c.na?'Not in the database yet':''}">${esc(c.t)}</span>`).join(''):'<span class="chip na">no skill requirement</span>'}</div>
   ${t.check?`<div class="warn">⚠ ${esc(t.check)}</div>`:''}</div>${step?'<div class="step">then ↓</div>':''}`;
 }
+const BOSS={Ram:{atk:'14,300',def:'9,725',cr:'15%',cd:'50%',res:450,acc:500},Lion:{atk:'23,835',def:'5,720',cr:'45%',cd:'50%',res:400,acc:425},Viper:{atk:'16,685',def:'6,864',cr:'15%',cd:'50%',res:425,acc:450},Ultimate:{atk:'11,918',def:'8,009',cr:'15%',cd:'50%',res:400,acc:400}};
+const bossBox=f=>{const b=BOSS[f];return `<div class="boss"><div class="bs"><span>SPD <b>305</b></span><span>ATK <b>${b.atk}</b></span><span>DEF <b>${b.def}</b></span><span>RES <b>${b.res}</b></span><span>ACC <b>${b.acc}</b></span><span>C.RATE <b>${b.cr}</b></span></div><div class="bn">Your heroes: <b>ACC ${b.res+25}+</b> to land debuffs · <b>RES ${b.acc+125}+</b> to resist</div></div>`};
 function renderPuzzle(id,weeks,s){
-  $(id).innerHTML=weeks.flatMap(w=>Object.entries(TR[w]).map(([f,ts])=>`<div class="form"><h3>${f.toUpperCase()} FORM${weeks.length>1?' · '+w:''}</h3>${ts.map((t,i)=>trialHTML(t,s,i<2)).join('')}</div>`)).join('');
+  $(id).innerHTML=weeks.flatMap(w=>Object.entries(TR[w]).map(([f,ts])=>`<div class="form"><h3>${f.toUpperCase()} FORM${weeks.length>1?' · '+w:''}</h3>${id==='puzzle'&&BOSS[f]?bossBox(f):''}${ts.map((t,i)=>trialHTML(t,s,i<2)).join('')}</div>`)).join('');
 }
 function renderSlots(s,trials){
   $('slots').innerHTML=team.map((c,i)=>{

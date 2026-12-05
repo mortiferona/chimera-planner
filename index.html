@@ -187,7 +187,6 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
   <section class="panel stats">
     <h2 id="stath">6. Stat guide</h2>
     <div id="statbody"></div>
-    <p class="src">Boss stats: <a href="https://ayumilove.net/raid-shadow-legends-chimera-clan-boss-guide/">Ayumilove</a> · <a href="https://www.bluestacks.com/blog/game-guides/raid-shadow-legends/rsl-chimera-guide-en.html">BlueStacks guide</a></p>
   </section>
   </div>
 
@@ -196,7 +195,7 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
     <div class="forms" id="optional" style="margin-top:10px"></div>
   </details>
 
-  <p class="foot">1,056 champions. Effect data and Chimera ratings: <a href="https://hellhades.com/raid/tier-list/">HellHades</a> · Trials: <a href="https://rsl-x.gg/tools/chimera/">RSL-X</a></p>
+  <p class="foot">1,056 champions.</p>
 </div>
 
 <script type="text/plain" id="rate">
@@ -2322,10 +2321,10 @@ const EFF=["debuff:Block Buffs","debuff:Block Revive","debuff:Decrease DEF","deb
 const RAR=["Common","Uncommon","Rare","Epic","Legendary","Mythical"];
 const ALIAS={"mechanic:Counterattack":"buff:Counterattack"};
 const CH=document.getElementById('db').textContent.trim().split('\n').map(l=>{const [n,r,c]=l.split('|');const e=new Set();for(const ch of c.replace(/~/g,''))e.add(EFF[ch.charCodeAt(0)-48]);return{n,r:+r,e}});
-/* champions with an active Revive skill, per ayumilove.net revive list (updated 2026-11-29) */
+/* champions with an active Revive skill */
 const REVIVERS=new Set("Siegfrund the Nephilim|Starsage Galathir|Theodosia the Disgraced|Arbiter|Belletar Mage Slayer|Blind Seer|Duchess Lilitu|Glaicad of the Meltwater|Glorious Pallas|Highmother Maud|Hilvi the Rime Called|Holguk of the Hallowsights|Kaja the Wry|Khamir Scald Eye|Lady Noelle|Marichka the Unbreakable|Masahiro the Bell Monk|Mighty Ukko|Noldua the Gloaming|Pythion|Rakka Viletide|Senna Amberheart|Skartorsis|Sulfuryion|Thayla Hammerhorn|Venalicia Thrallmother|Cardinal|Djamarsa|Gorgorab|Tagoar|Ursala the Mourner|Uugo|Lydia the Deathsiren|Hierophant Lazarius|Skull Lord Var-Gall|Master Butcher|Arne the White|Blood Marchioness Mina|Conan the Barbarian|Crohnam|Solanar the Gleaming|Sun Wukong|The Scarecrow|Xenomorph|Bushi|Skullcrown|Nais the Shadowthief|Altan|Astralon|Gaspard the Accused|Odin Faefather|Tribune Herakletes|Broadmaw|Duhr the Hungerer|Hoforees the Tusked|Kaiden|Malkith Bloodflock|Melga Steelgirdle|Mistress of Hymns|Old Hermit Jorrg|Reinbeast|Teshada|Tidemaster Dexikos|Yelagirna|Hospitaller|Treeshield Knott|Ba Satha|King Garog|Mother Cybele|Urost the Soulcage|Akoth the Seared|Brakus the Shifter|Minaya|Nogdar the Headhunter|Tormin the Cold|Alika|Basilisk|Sikara|Torturehelm|Daywalker|Joan the Luminant|Elva Autumnborn|Gamuran|High Keeper Prysma|Iudex Artor|Maulie Tankard|Mavara the Web Diviner|Praeva the Slitherer|Raglin|Scyl of the Drakes|Siphi the Lost Bride|Wight Queen Ankora|Xiloco the Encrusted|Dawncaller Sabitha|Fang Cleric|Galapo the Recluse|Godseeker Aniri|Kinagashi|Rector Drath|Rian the Conjurer|Shaman|Wyrennon the Silken|Geargrinder|Grinner|Haruspex|Meatcarver Tolog|Reliquary Tender".split('|').map(s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')));
 for(const c of CH)if(REVIVERS.has(c.n.toLowerCase().replace(/[^a-z0-9]/g,'')))c.e.add('mechanic:Revive');
-/* HellHades Chimera rating (0.5-5, stored x2) and HellHades reviver role, for every champion */
+/* Chimera rating (0.5-5, stored x2) and reviver role, for every champion */
 const RATE=new Map(document.getElementById('rate').textContent.trim().split('\n').map(l=>{const [n,r,f]=l.split('|');return [n,{r:+r/2,rev:f==='R'}]}));
 for(const c of CH){const x=RATE.get(c.n);c.hr=x?x.r:0;if(x&&x.rev)c.e.add('mechanic:Revive');}
 const score=(g,c)=>g+2*(c.hr||1.5);
@@ -2344,7 +2343,7 @@ right:{Ram:[T(1,'Easy','Damage within 3 turns under Decrease DEF while your team
  Lion:[T(4,'Easy','Damage while the Chimera is under Leech.',[A('debuff:Leech')]),T(5,'Normal','Place 10 debuffs within 2 turns, one must be Decrease RES.',[A('debuff:Decrease RES'),C('debuffs',10)],'10 debuffs within 2 boss turns'),T(6,'Hard','Damage with Reflect Damage, Pain Link or passive reflect.',[O('buff:Reflect Damage','debuff:Pain Link','mechanic:Passive Reflect')])],
  Viper:[T(7,'Easy','Damage within 3 turns under Decrease ATK while your team has Increase SPD.',[A('debuff:Decrease ATK','buff:Increase SPD')]),T(8,'Normal','Single skill hit while your team has Increase ATK + Block Debuffs.',[A('buff:Increase ATK','buff:Block Debuffs')]),T(9,'Hard','Resist 20 debuffs under Decrease ACC while your team has Increase RES.',[A('debuff:Decrease ACC','buff:Increase RES')],'needs RES to resist 20')]}};
 
-/* Nightmare: same trials, 7 have lower numbers (RSL-X, Nightmare difficulty) */
+/* Nightmare: same trials, 7 have lower numbers */
 const TR_NM=JSON.parse(JSON.stringify(TR_UNM));
 Object.assign(TR_NM.left.Lion[0],{text:'Single skill hit while boss has 5+ debuffs and your team has Increase DEF.',needs:[A('buff:Increase DEF'),C('unique debuffs',5)]});
 Object.assign(TR_NM.left.Viper[2],{text:'Damage while the Chimera has 9+ debuffs, without Block Active Skills.',needs:[C('debuffs',9)]});
@@ -2437,14 +2436,14 @@ function renderList(s,trials,opt){
     .sort((a,b)=>(allDone?b.c.hr-a.c.hr||b.o-a.o:score(b.g,b.c)-score(a.g,a.c)||b.g-a.g)||a.c.n.localeCompare(b.c.n));
   const total=rows.length,useful=rows.filter(x=>x.g>0).length;rows.splice(LIMIT);
   { const tp=base.filter(c=>c.hr>=5&&!inTeam.has(c.n)&&rarOn.has(c.r)&&(!revFirst||c.e.has('mechanic:Revive'))).map(c=>({c,g:gain(c,s,trials)})).filter(x=>x.g>0||allDone).sort((a,b)=>a.c.n.localeCompare(b.c.n));
-    $('topp').innerHTML=(!q&&!full&&tp.length)?`<div class="tph">★ Top Chimera picks (HellHades 5★)${revFirst?' that can revive':''} · ${tp.length}, A–Z${tp.length>12?', scroll for more':''}</div><div class="tpl">${tp.map(({c,g})=>`<button class="tpc" data-add="${esc(c.n)}" style="--rc:var(--r${c.r})" title="Add ${esc(c.n)}">${esc(c.n)} <b>+${g}</b></button>`).join('')}</div>`:''; }
+    $('topp').innerHTML=(!q&&!full&&tp.length)?`<div class="tph">★ Top Chimera picks (5★)${revFirst?' that can revive':''} · ${tp.length}, A–Z${tp.length>12?', scroll for more':''}</div><div class="tpl">${tp.map(({c,g})=>`<button class="tpc" data-add="${esc(c.n)}" style="--rc:var(--r${c.r})" title="Add ${esc(c.n)}">${esc(c.n)} <b>+${g}</b></button>`).join('')}</div>`:''; }
   const fl=need?`<span class="filt">${esc(need.label)}<button data-clear aria-label="Clear filter">×</button></span>`:'';
-  $('count').innerHTML=(allDone?`<b style="color:#7fe0a0">✓ All ${trials.filter(t=>t.needs.length).length} trials are covered. Pick any hero for the free slot</b> (extra damage, a backup reviver…). Sorted by HellHades Chimera rating · `:'')+(revFirst?`<b>Step 1: pick a Reviver.</b> ${total} revivers, ranked by trials helped + Chimera rating · `:'')+(allDone&&!q?`${total} heroes${total>LIMIT?` · showing top ${LIMIT}`:''}`:q?`<b>${total}</b> heroes match "${esc(q)}" · <b>${useful}</b> cover something still missing`:`<b>${useful}</b> heroes cover what is still missing · ranked by trials covered + HellHades Chimera rating${total>LIMIT?` · showing top ${LIMIT}`:''}`)+fl+(mineOnly?` · my roster (${ROSTER.size})`:'');
+  $('count').innerHTML=(allDone?`<b style="color:#7fe0a0">✓ All ${trials.filter(t=>t.needs.length).length} trials are covered. Pick any hero for the free slot</b> (extra damage, a backup reviver…). Sorted by Chimera rating · `:'')+(revFirst?`<b>Step 1: pick a Reviver.</b> ${total} revivers, ranked by trials helped + Chimera rating · `:'')+(allDone&&!q?`${total} heroes${total>LIMIT?` · showing top ${LIMIT}`:''}`:q?`<b>${total}</b> heroes match "${esc(q)}" · <b>${useful}</b> cover something still missing`:`<b>${useful}</b> heroes cover what is still missing · ranked by trials covered + Chimera rating${total>LIMIT?` · showing top ${LIMIT}`:''}`)+fl+(mineOnly?` · my roster (${ROSTER.size})`:'');
   const rel=new Set((allDone?trials.concat(opt||[]):trials).flatMap(t=>t.needs.flatMap(n=>n.all||n.any||[])).map(x=>ALIAS[x]||x));
   $('list').innerHTML=(rows.length?rows.map(({c,g,o})=>{
     const chips=[...c.e].filter(e=>rel.has(e)).map(e=>`<span class="chip${!s.has(e)?' ok':''}">${esc(lbl(e))}</span>`).join('');
     const own=ROSTER.has(c.n);
-    return `<div class="row" data-hero="${esc(c.n)}" style="--rc:var(--r${c.r})"><button class="star${own?' on':''}" data-star="${esc(c.n)}" aria-pressed="${own}" aria-label="${own?'Remove from':'Add to'} my roster" title="${own?'In my roster':'Add to my roster'}">${own?'★':'☆'}</button><button class="pick${full?' off':''}" data-add="${esc(c.n)}" aria-label="Add ${esc(c.n)} to your team">${allDone&&!g?`<span class="sc${o?'':' z'}" title="optional trials from other weeks">+${o}</span>`:`<span class="sc${g?'':' z'}">+${g}</span>`}<span><span class="nm">${esc(c.n)}</span><span class="rr">${RAR[c.r]}</span>${c.hr?`<span class="hr${c.hr>=4.5?' top':''}" title="HellHades Chimera rating">Chimera ${c.hr}★</span>`:''}<div class="chips">${chips||(c.e.size?'<span class="chip na">only counts toward unique buffs/debuffs</span>':'<span class="chip na">no buffs/debuffs in the data (damage only)</span>')}</div></span><span class="addl">${full?'Team full':'＋ Add'}</span></button></div>`}).join('')
+    return `<div class="row" data-hero="${esc(c.n)}" style="--rc:var(--r${c.r})"><button class="star${own?' on':''}" data-star="${esc(c.n)}" aria-pressed="${own}" aria-label="${own?'Remove from':'Add to'} my roster" title="${own?'In my roster':'Add to my roster'}">${own?'★':'☆'}</button><button class="pick${full?' off':''}" data-add="${esc(c.n)}" aria-label="Add ${esc(c.n)} to your team">${allDone&&!g?`<span class="sc${o?'':' z'}" title="optional trials from other weeks">+${o}</span>`:`<span class="sc${g?'':' z'}">+${g}</span>`}<span><span class="nm">${esc(c.n)}</span><span class="rr">${RAR[c.r]}</span>${c.hr?`<span class="hr${c.hr>=4.5?' top':''}" title="Chimera rating">Chimera ${c.hr}★</span>`:''}<div class="chips">${chips||(c.e.size?'<span class="chip na">only counts toward unique buffs/debuffs</span>':'<span class="chip na">no buffs/debuffs in the data (damage only)</span>')}</div></span><span class="addl">${full?'Team full':'＋ Add'}</span></button></div>`}).join('')
     :`<p style="color:var(--mute)">${mineOnly&&!ROSTER.size?'Your roster is empty. Turn off My roster, search your heroes by name and tap ☆ to add them.':q||need?'No champion matches.':'Nothing left to cover. Fill the free slots with anyone you like, or open the optional trials below.'}</p>`)+(total>LIMIT?`<button class="btn ghost more" data-more>Show ${Math.min(60,total-LIMIT)} more (${total-LIMIT} left)</button>`:'');
 }
 function missingItems(s,trials){

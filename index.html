@@ -145,13 +145,14 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
 .slot.flash{animation:fl 1.6s ease-out}@keyframes fl{0%,40%{box-shadow:0 0 0 4px #f0d58a}100%{box-shadow:none}}
 .pick .addl{margin-left:auto;align-self:center;font:700 13px Inter;color:#f0d58a;border:1px solid #c9a24a;border-radius:999px;padding:5px 10px;white-space:nowrap}.pick:hover .addl{background:#c9a24a;color:#1b1407}.pick.off{opacity:.5}.pick.off .addl{color:var(--mute);border-color:#3a4560}
 .boss{margin:-2px 0 10px;padding:8px 10px;border-radius:10px;background:#0f1420;border:1px solid #2c3650;font-size:12px}.boss .bs{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mute)}.boss .bs b{color:var(--ink)}.boss .bn{margin-top:5px;color:#f6d9a6}.boss .bn b{color:#ffcf7a}
+.dtg{display:inline-flex;border:1px solid #c9a24a;border-radius:999px;overflow:hidden;margin-bottom:4px}.dt{font:700 12px Inter;background:none;border:0;color:var(--ink);padding:6px 12px;cursor:pointer;min-height:32px}.dt.on{background:linear-gradient(#f0d58a,#c9a24a);color:#1b1407}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="capture">
   <div class="top"><span class="badge">◆ Fragility ◆</span><h1>Chimera Planner</h1></div>
-  <p class="tag">Build one UNM team that clears this week's 9 mythical trials. Everything runs in your browser. <b style="color:#f6d9a6">It plans skills only: your gear still has to be good enough for UNM.</b></p>
+  <p class="tag">Build one Chimera team that clears this week's 9 mythical trials (Ultra-Nightmare or Nightmare). Everything runs in your browser. <b style="color:#f6d9a6">It plans skills only: your gear still has to be good enough for the difficulty.</b></p>
 
   <div class="weeks" id="weeks"></div>
   <div class="ask" id="ask"></div>
@@ -184,20 +185,8 @@ summary{cursor:pointer;color:var(--gold);font-weight:600;padding:6px 0}
     <div id="planout"></div>
   </section>
   <section class="panel stats">
-    <h2>6. Stat guide for UNM</h2>
-    <p class="sm">Chimera UNM has <b>305 SPD</b>. Your skills only work if your stats let them land. Rule of thumb: <b>ACC = boss RES + 25</b> to land debuffs, <b>RES = boss ACC + 125</b> to resist its debuffs.</p>
-    <p class="sm"><b>All forms (UNM):</b> Level 300 · HP 1,608,851,565 · SPD 305 · Crit Rate 15% (Lion 45%) · Crit DMG 50%.</p>
-    <div class="st-wrap"><table class="st">
-      <tr><th>Form</th><th>ATK</th><th>DEF</th><th>RES</th><th>ACC</th><th>Your ACC to land debuffs</th><th>Your RES to resist</th><th>Watch out</th></tr>
-      <tr><td>Ram</td><td>14,300</td><td>9,725</td><td>450</td><td>500</td><td><b>475+</b></td><td><b>625+</b></td><td>Duels the hero with the <b>lowest Crit DMG</b> and hits them 50% harder.</td></tr>
-      <tr><td>Lion</td><td>23,835</td><td>5,720</td><td>400</td><td>425</td><td><b>425+</b></td><td><b>550+</b></td><td>Hunter's Gaze on the hero with the <b>highest DEF</b> for 3 turns. Hardest hitter (45% Crit Rate).</td></tr>
-      <tr><td>Viper</td><td>16,685</td><td>6,864</td><td>425</td><td>450</td><td><b>450+</b></td><td><b>575+</b></td><td>Every death puts Necrosis (5% MAX HP per turn) on all survivors.</td></tr>
-      <tr><td>Ultimate</td><td>11,918</td><td>8,009</td><td>400</td><td>400</td><td><b>425+</b></td><td><b>525+</b></td><td>Takes 10% less damage per hero without buffs (up to 50%).</td></tr>
-    </table></div>
-    <ul class="sm">
-      <li><b>Speed:</b> heroes at <b>305+ SPD</b> act at least once per boss turn. Buffers, debuffers and the reviver should be well above that, so trial windows like "within 2 turns" are reachable.</li>
-      <li><b>Survival:</b> there is no fixed DEF/HP number. If a hero dies in the first boss rotation, add HP/DEF before anything else.</li>
-    </ul>
+    <h2 id="stath">6. Stat guide</h2>
+    <div id="statbody"></div>
     <p class="src">Boss stats: <a href="https://ayumilove.net/raid-shadow-legends-chimera-clan-boss-guide/">Ayumilove</a> · <a href="https://www.bluestacks.com/blog/game-guides/raid-shadow-legends/rsl-chimera-guide-en.html">BlueStacks guide</a></p>
   </section>
   </div>
@@ -2344,7 +2333,7 @@ const KNOWN=new Set([...EFF,'mechanic:Revive']);
 const lbl=s=>s.split(':')[1];
 const T=(id,d,text,needs,check)=>({id,d,text,needs,check});
 const A=(...x)=>({all:x}),O=(...x)=>({any:x}),C=(count,min)=>({count,min});
-const TR={
+const TR_UNM={
 left:{Ram:[T(1,'Easy','Damage while the Chimera is under Fear or True Fear (skills only).',[O('debuff:Fear','debuff:True Fear')]),T(2,'Normal','Damage on all 5 turns with MAX HP skills, Poison, HP Burn or Smite.',[O('mechanic:MAX HP damage','debuff:Poison','debuff:HP Burn','debuff:Smite')],'must hit on all 5 turns'),T(3,'Hard','Fully deplete the Duel bar within 5 turns.',[],'pure damage check')],
  Lion:[T(4,'Easy','Single skill hit while boss has 6+ debuffs and your team has Increase DEF.',[A('buff:Increase DEF'),C('unique debuffs',6)]),T(5,'Normal','Absorb damage with Shield.',[A('buff:Shield')]),T(6,'Hard','Block damage with Block Damage or Unkillable.',[O('buff:Block Damage','buff:Unkillable')])],
  Viper:[T(7,'Easy','Damage while the Chimera is under Block Active Skills (skills only).',[A('debuff:Block Active Skills')]),T(8,'Normal','Damage within 2 turns under Block Buffs + HP Burn, boss with no buffs.',[A('debuff:Block Buffs','debuff:HP Burn')],'boss must have no active buffs'),T(9,'Hard','Damage while the Chimera has 10 debuffs, without Block Active Skills.',[C('debuffs',10)],'after #7, once Block Active Skills expired')]},
@@ -2355,6 +2344,15 @@ right:{Ram:[T(1,'Easy','Damage within 3 turns under Decrease DEF while your team
  Lion:[T(4,'Easy','Damage while the Chimera is under Leech.',[A('debuff:Leech')]),T(5,'Normal','Place 10 debuffs within 2 turns, one must be Decrease RES.',[A('debuff:Decrease RES'),C('debuffs',10)],'10 debuffs within 2 boss turns'),T(6,'Hard','Damage with Reflect Damage, Pain Link or passive reflect.',[O('buff:Reflect Damage','debuff:Pain Link','mechanic:Passive Reflect')])],
  Viper:[T(7,'Easy','Damage within 3 turns under Decrease ATK while your team has Increase SPD.',[A('debuff:Decrease ATK','buff:Increase SPD')]),T(8,'Normal','Single skill hit while your team has Increase ATK + Block Debuffs.',[A('buff:Increase ATK','buff:Block Debuffs')]),T(9,'Hard','Resist 20 debuffs under Decrease ACC while your team has Increase RES.',[A('debuff:Decrease ACC','buff:Increase RES')],'needs RES to resist 20')]}};
 
+/* Nightmare: same trials, 7 have lower numbers (RSL-X, Nightmare difficulty) */
+const TR_NM=JSON.parse(JSON.stringify(TR_UNM));
+Object.assign(TR_NM.left.Lion[0],{text:'Single skill hit while boss has 5+ debuffs and your team has Increase DEF.',needs:[A('buff:Increase DEF'),C('unique debuffs',5)]});
+Object.assign(TR_NM.left.Viper[2],{text:'Damage while the Chimera has 9+ debuffs, without Block Active Skills.',needs:[C('debuffs',9)]});
+Object.assign(TR_NM.middle.Ram[0],{text:'Place 6 unique debuffs within 5 turns while your team has Increase ACC.',needs:[A('buff:Increase ACC'),C('unique debuffs',6)]});
+Object.assign(TR_NM.right.Ram[1],{text:'Place 6 unique debuffs and 6 unique buffs within 3 turns.',check:'all within 3 boss turns'});
+Object.assign(TR_NM.right.Ram[2],{text:'Block 6 Stuns with Block Debuffs, Intercept or Stone Skin within 5 turns.',check:'needs uptime: 6 blocks'});
+Object.assign(TR_NM.right.Lion[1],{text:'Place 10 debuffs within 3 turns, one must be Decrease RES.',check:'10 debuffs within 3 boss turns'});
+Object.assign(TR_NM.right.Viper[2],{text:'Resist 18 debuffs under Decrease ACC while your team has Increase RES.',check:'needs RES to resist 18'});
 /* calendar: weekly reset Thu 11:00 UTC; week starting 2026-12-03 = right, then middle, left */
 const ANCHOR=Date.UTC(2026,11,3,11),WEEK=6048e5,CYCLE=['right','middle','left'];
 const now=Date.now(),k=Math.floor((now-ANCHOR)/WEEK),CUR=CYCLE[((k%3)+3)%3],NEXT=ANCHOR+(k+1)*WEEK;
@@ -2362,6 +2360,7 @@ const now=Date.now(),k=Math.floor((now-ANCHOR)/WEEK),CUR=CYCLE[((k%3)+3)%3],NEXT
 const team=[null,null,null,null,null];
 const rarOn=new Set([2,3,4,5]);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let DIFF=store.get('cp-diff','unm'),TR=DIFF==='nm'?TR_NM:TR_UNM;
 const ROSTER=new Set(store.get('cp-roster',[]));let mineOnly=store.get('cp-mine',false);
 let need=null,MISSING=[];
 let revMode=null,askOpen=false; /* asked again on every page load */ /* null = not answered yet (treated as needing a reviver), 'need' or 'skip' */
@@ -2394,7 +2393,7 @@ function gain(c,s,trials){
 function renderWeeks(){
   const left=NEXT-Date.now(),d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5);
   $('weeks').innerHTML=['left','middle','right'].map(w=>`<span class="wk${w===CUR?' on':''}">${w.toUpperCase()} WEEK</span>`).join('')+
-  `<span class="wmeta">UNM · <b>25 mythical materials</b><br>Next week in ${d}d ${h}h</span>`;
+  `<span class="wmeta"><span class="dtg" role="group" aria-label="Difficulty"><button class="dt${DIFF==='unm'?' on':''}" data-diff="unm" aria-pressed="${DIFF==='unm'}">UNM · 25</button><button class="dt${DIFF==='nm'?' on':''}" data-diff="nm" aria-pressed="${DIFF==='nm'}">NM · 10</button></span><br><b>${BD().mats} mythical materials</b> per key · Next week in ${d}d ${h}h</span>`;
 }
 function trialHTML(t,s,step){
   const ch=trialChips(t,s),done=trialDone(t,s);
@@ -2402,8 +2401,19 @@ function trialHTML(t,s,step){
   <div class="chips">${ch.length?ch.map(c=>`<span class="chip${c.ok?' ok':''}${c.na&&!c.ok?' na':''}" title="${c.na?'Not in the database yet':''}">${esc(c.t)}</span>`).join(''):'<span class="chip na">no skill requirement</span>'}</div>
   ${t.check?`<div class="warn">⚠ ${esc(t.check)}</div>`:''}</div>${step?'<div class="step">then ↓</div>':''}`;
 }
-const BOSS={Ram:{atk:'14,300',def:'9,725',cr:'15%',cd:'50%',res:450,acc:500},Lion:{atk:'23,835',def:'5,720',cr:'45%',cd:'50%',res:400,acc:425},Viper:{atk:'16,685',def:'6,864',cr:'15%',cd:'50%',res:425,acc:450},Ultimate:{atk:'11,918',def:'8,009',cr:'15%',cd:'50%',res:400,acc:400}};
-const bossBox=f=>{const b=BOSS[f];return `<div class="boss"><div class="bs"><span>SPD <b>305</b></span><span>ATK <b>${b.atk}</b></span><span>DEF <b>${b.def}</b></span><span>RES <b>${b.res}</b></span><span>ACC <b>${b.acc}</b></span><span>C.RATE <b>${b.cr}</b></span></div><div class="bn">Your heroes: <b>ACC ${b.res+25}+</b> to land debuffs · <b>RES ${b.acc+125}+</b> to resist</div></div>`};
+const BOSSD={unm:{lvl:300,hp:'1,608,851,565',spd:305,mats:25,f:{Ram:{atk:'14,300',def:'9,725',cr:'15%',res:450,acc:500},Lion:{atk:'23,835',def:'5,720',cr:'45%',res:400,acc:425},Viper:{atk:'16,685',def:'6,864',cr:'15%',res:425,acc:450},Ultimate:{atk:'11,918',def:'8,009',cr:'15%',res:400,acc:400}}},
+ nm:{lvl:280,hp:'1,194,662,400',spd:285,mats:10,f:{Ram:{atk:'10,753',def:'7,786',cr:'15%',res:400,acc:450},Lion:{atk:'17,919',def:'4,579',cr:'45%',res:350,acc:375},Viper:{atk:'12,544',def:'5,496',cr:'15%',res:375,acc:400},Ultimate:{atk:'8,960',def:'6,411',cr:'15%',res:350,acc:350}}}};
+const BD=()=>BOSSD[DIFF],BOSS=new Proxy({},{get:(_,f)=>BOSSD[DIFF].f[f]});
+const DN=()=>DIFF==='nm'?'NM':'UNM';
+const WATCH={Ram:'Duels the hero with the <b>lowest Crit DMG</b> and hits them 50% harder.',Lion:"Hunter's Gaze on the hero with the <b>highest DEF</b> for 3 turns. Hardest hitter (45% Crit Rate).",Viper:'Every death puts Necrosis (5% MAX HP per turn) on all survivors.',Ultimate:'Takes 10% less damage per hero without buffs (up to 50%).'};
+function renderStats(){const b=BD();$('stath').textContent=`6. Stat guide for ${DN()}`;
+ $('statbody').innerHTML=`<p class="sm">Chimera ${DN()} has <b>${b.spd} SPD</b>. Your skills only work if your stats let them land. Rule of thumb: <b>ACC = boss RES + 25</b> to land debuffs, <b>RES = boss ACC + 125</b> to resist its debuffs.</p>
+ <p class="sm"><b>All forms (${DN()}):</b> Level ${b.lvl} · HP ${b.hp} · SPD ${b.spd} · Crit Rate 15% (Lion 45%) · Crit DMG 50%.</p>
+ <div class="st-wrap"><table class="st"><tr><th>Form</th><th>ATK</th><th>DEF</th><th>RES</th><th>ACC</th><th>Your ACC to land debuffs</th><th>Your RES to resist</th><th>Watch out</th></tr>
+ ${['Ram','Lion','Viper','Ultimate'].map(f=>{const x=b.f[f];return `<tr><td>${f}</td><td>${x.atk}</td><td>${x.def}</td><td>${x.res}</td><td>${x.acc}</td><td><b>${x.res+25}+</b></td><td><b>${x.acc+125}+</b></td><td>${WATCH[f]}</td></tr>`}).join('')}</table></div>
+ <ul class="sm"><li><b>Speed:</b> heroes at <b>${b.spd}+ SPD</b> act at least once per boss turn. Buffers, debuffers and the reviver should be well above that, so trial windows like "within 2 turns" are reachable.</li>
+ <li><b>Survival:</b> there is no fixed DEF/HP number. If a hero dies in the first boss rotation, add HP/DEF before anything else.</li></ul>`;}
+const bossBox=f=>{const b=BOSS[f];return `<div class="boss"><div class="bs"><span>SPD <b>${BD().spd}</b></span><span>ATK <b>${b.atk}</b></span><span>DEF <b>${b.def}</b></span><span>RES <b>${b.res}</b></span><span>ACC <b>${b.acc}</b></span><span>C.RATE <b>${b.cr}</b></span></div><div class="bn">Your heroes: <b>ACC ${b.res+25}+</b> to land debuffs · <b>RES ${b.acc+125}+</b> to resist</div></div>`};
 function renderPuzzle(id,weeks,s){
   $(id).innerHTML=weeks.flatMap(w=>Object.entries(TR[w]).map(([f,ts])=>`<div class="form"><h3>${f.toUpperCase()} FORM${weeks.length>1?' · '+w:''}</h3>${id==='puzzle'&&BOSS[f]?bossBox(f):''}${ts.map((t,i)=>trialHTML(t,s,i<2)).join('')}</div>`)).join('');
 }
@@ -2465,7 +2475,7 @@ function renderSum(s,trials){
   if(names.has('Admiral Blacktusk'))notes.push('<b>Admiral Blacktusk</b>: his Unity skills grow with Dwarf allies. The team-wide Stone Skin (useful for Ram [3]) needs 3 other Dwarves.');
   const stuck=team.some(c=>!c)?deadEnd(s,trials):skill.filter(t=>!trialDone(t,s));
   const n=team.filter(Boolean).length;
-  $('sum').innerHTML=`<h2>4. Coverage</h2><div class="big">${done.length}/${skill.length}</div><div style="color:var(--mute)">trials covered by skills · ${n}/5 heroes</div><div class="gear">⚔ <b>Skills only.</b> This checks which trials your heroes' skills can trigger. It does not know your gear, masteries or blessings. UNM still needs proper speed, accuracy, survivability and damage. A covered trial is not a cleared one.</div>
+  $('sum').innerHTML=`<h2>4. Coverage</h2><div class="big">${done.length}/${skill.length}</div><div style="color:var(--mute)">trials covered by skills · ${n}/5 heroes</div><div class="gear">⚔ <b>Skills only.</b> This checks which trials your heroes' skills can trigger. It does not know your gear, masteries or blessings. ${DN()} still needs proper speed, accuracy, survivability and damage. A covered trial is not a cleared one.</div>
   ${MISSING.length||pending.length?`<div style="margin:12px 0 6px;font-weight:600">Still missing <span style="font-weight:400;color:var(--mute);font-size:12px">· tap to filter heroes</span></div><div>${MISSING.map((m,i)=>`<button class="mchip${need&&need.label===m.label?' on':''}" data-miss="${i}">${esc(m.label)}</button>`).join('')}${pending.map(p=>`<span class="chip na" title="Not in the database yet" style="margin:0 6px 6px 0;display:inline-block">${esc(p)}</span>`).join('')}</div>`:'<p style="color:var(--green);font-weight:600">All 9 trials covered. Check the ⚠ notes in battle.</p>'}
   ${noRev?'<div class="bigwarn" role="alert"><strong>⚠ No Reviver in your team</strong>Nobody in this team can revive. One death in Viper form stacks Necrosis on the rest of the team, and the Chimera can wipe you. Swap someone for a champion with a Revive skill.</div>':''}
   ${notes.map(x=>`<div class="note">⚠ ${x}</div>`).join('')}
@@ -2517,16 +2527,16 @@ function renderPlanOut(){
   const lion=l?`<p><span class="tb lion">🦁 LION GAZE</span> ${N(l[0].c).replace('class="tg"','class="tg lion"')} (highest DEF, ${l[0].x}) for 3 turns.</p>${l.length>1?`<p class="mu">Want it on someone else? They need more than ${l[0].x} DEF. ${esc(l[0].c.n)} should be able to survive focused hits.</p>`:''}`
     :'<p class="mu">Marks your hero with the <b>highest DEF</b> with Hunter\'s Gaze for 3 turns. Type DEF for all heroes above to see who.</p>';
   $('planout').innerHTML=`<div class="pform">
-  <div><h3>Ram</h3>${ram}${acc(475,'Ram')}</div>
-  <div><h3>Lion</h3>${lion}${acc(425,'Lion')}</div>
-  <div><h3>Viper</h3><p>Each death puts Necrosis (5% MAX HP per turn) on all survivors. Nobody may drop.</p><p>Your revivers: ${list(rev)}${rev.length?'':' <b style="color:#ff8a7a">· nobody can bring a hero back</b>'}</p>${acc(450,'Viper')}</div>
-  <div><h3>Ultimate</h3><p>Takes 10% less damage for each of your heroes without buffs (up to 50%). Keep buffs on everyone.</p><p>Your buffers: ${list(buf)}</p><p class="mu">Every debuffer needs <b>425+ ACC</b> here.</p></div></div>`;
+  <div><h3>Ram</h3>${ram}${acc(BOSS.Ram.res+25,'Ram')}</div>
+  <div><h3>Lion</h3>${lion}${acc(BOSS.Lion.res+25,'Lion')}</div>
+  <div><h3>Viper</h3><p>Each death puts Necrosis (5% MAX HP per turn) on all survivors. Nobody may drop.</p><p>Your revivers: ${list(rev)}${rev.length?'':' <b style="color:#ff8a7a">· nobody can bring a hero back</b>'}</p>${acc(BOSS.Viper.res+25,'Viper')}</div>
+  <div><h3>Ultimate</h3><p>Takes 10% less damage for each of your heroes without buffs (up to 50%). Keep buffs on everyone.</p><p>Your buffers: ${list(buf)}</p><p class="mu">Every debuffer needs <b>${BOSS.Ultimate.res+25}+ ACC</b> here.</p></div></div>`;
 }
 document.addEventListener('input',e=>{const f=e.target.closest('[data-st]');if(!f)return;const n=f.dataset.n,v=f.value.replace(/[^\d.]/g,'');(STATS[n]=STATS[n]||{})[f.dataset.st]=v===''?undefined:v;store.set('cp-stats',STATS);renderPlanOut();markTargets()});
 function render(){
   renderAsk();
   const s=effOf(team),trials=allTrials(CUR),opt=CYCLE.filter(w=>w!==CUR).flatMap(allTrials);
-  renderWeeks();renderPuzzle('puzzle',[CUR],s);renderSlots(s,trials);renderSum(s,trials);renderList(s,trials,opt);renderPlanIn();renderPlanOut();markTargets();
+  renderWeeks();renderPuzzle('puzzle',[CUR],s);renderSlots(s,trials);renderSum(s,trials);renderList(s,trials,opt);renderPlanIn();renderPlanOut();markTargets();renderStats();
   $('mine').classList.toggle('on',mineOnly);$('mine').setAttribute('aria-pressed',mineOnly);$('mine').textContent=`★ My roster${ROSTER.size?' ('+ROSTER.size+')':''}`;
   renderPuzzle('optional',CYCLE.filter(w=>w!==CUR),s);
 }
@@ -2538,6 +2548,7 @@ document.addEventListener('click',e=>{
   const mi=e.target.closest('[data-miss]');if(mi){const it=MISSING[+mi.dataset.miss];need=need&&need.label===it.label?null:it;render();$('sugg').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.closest('[data-clear]')){need=null;render();return}
   const rv=e.target.closest('[data-rev]');if(rv){revMode=rv.dataset.rev;askOpen=false;render();$('slots').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const df=e.target.closest('[data-diff]');if(df){DIFF=df.dataset.diff;store.set('cp-diff',DIFF);TR=DIFF==='nm'?TR_NM:TR_UNM;render();return}
   if(e.target.closest('[data-more]')){LIMIT+=60;render();return}
   if(e.target.closest('[data-askopen]')){askOpen=true;renderAsk();return}
   if(e.target.id==='mine'){mineOnly=!mineOnly;store.set('cp-mine',mineOnly);render();return}
@@ -2546,7 +2557,7 @@ document.addEventListener('click',e=>{
   const r=e.target.closest('[data-rm]');if(r){team[+r.dataset.rm]=null;render();return}
   if(e.target.closest('.slot:not(.full)')){$('q').focus();return}
   if(e.target.id==='reset'){team.fill(null);render();return}
-  if(e.target.id==='copy'){const t=`Chimera ${CUR} week team: `+team.filter(Boolean).map(c=>c.n).join(', ');navigator.clipboard.writeText(t).then(()=>$('msg').textContent='Copied.',()=>$('msg').textContent=t)}
+  if(e.target.id==='copy'){const t=`Chimera ${DN()} ${CUR} week team: `+team.filter(Boolean).map(c=>c.n).join(', ');navigator.clipboard.writeText(t).then(()=>$('msg').textContent='Copied.',()=>$('msg').textContent=t)}
 });
 let tt;function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 function savePng(){

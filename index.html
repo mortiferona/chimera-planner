@@ -2329,7 +2329,7 @@ const RATE=new Map(document.getElementById('rate').textContent.trim().split('\n'
 for(const c of CH){const x=RATE.get(c.n);c.hr=x?x.r:0;if(x&&x.rev)c.e.add('mechanic:Revive');}
 const score=(g,c)=>g+2*(c.hr||1.5);
 /* skills not covered by the buff/debuff index: passive reflect damage and Pain Link */
-const EXTRA={'mechanic:Passive Reflect':['Embrys the Anomaly','Frolni the Mechanist','Galleus Bloodcrest','Sniktraak','Tatura Rimehide','Walking Tomb Dreng','Geomancer'],
+const EXTRA={'mechanic:Passive Reflect':['Embrys the Anomaly','Frolni the Mechanist','Galleus Bloodcrest','Sniktraak','Tatura Rimehide','Walking Tomb Dreng','Geomancer','Balthus Drauglord'],
  'debuff:Pain Link':['Gizmak the Terrible','Amoch the First Satrap','Baerd the Broad','Sydax King-killer','Venalicia Thrallmother']};
 for(const [k,ns] of Object.entries(EXTRA))for(const n of ns){const c=CH.find(x=>x.n===n);if(c)c.e.add(k);else console.warn('EXTRA missing',n)}
 const KNOWN=new Set([...EFF,'mechanic:Revive',...Object.keys(EXTRA)]);
